@@ -182,6 +182,88 @@ def run_ga(prob: Problem, seed=SEED):
 
 
 # ---------------------------------------------------------------------------
+# 2b. Model C — "current form": evolve how much recent races should count
+# ---------------------------------------------------------------------------
+# Models A/B score course factors by how CONSISTENT a runner is all season.
+# That treats a September race the same as NCAAs, so late-season improvers
+# rank low. Model C adds one gene, a recency half-life h (weeks): a race h weeks
+# old counts half as much. Fitness = how well each runner's earlier races
+# (weighted by h) PREDICT their next race. Because h sits inside the weights,
+# there's no exact least-squares answer here; the GA has to search for it.
+class RecencyProblem:
+    def __init__(self, df):
+        df = df.sort_values(["athlete", "date"]).reset_index(drop=True)
+        self.df = df
+        self.y = np.log(df["std_seconds"].to_numpy())
+        self.week = df["week"].to_numpy()
+        anchor = df.loc[df.meet_id == ANCHOR_MEET, "meet_name"].iloc[0]
+        self.groups = sorted(set(df["meet_name"]) - {anchor})
+        gidx = {g: i for i, g in enumerate(self.groups)}
+        self.grp_codes = df["meet_name"].map(lambda g: gidx.get(g, -1)).to_numpy()
+        self.n_genes = len(self.groups) + 1          # last gene = log2(half-life)
+        # every (target race, earlier race) pair for the same runner
+        tgt, prev = [], []
+        for idx in df.groupby("athlete").indices.values():
+            for k in range(1, len(idx)):
+                tgt += [idx[k]] * k
+                prev += list(idx[:k])
+        self.tgt, self.prev = np.array(tgt), np.array(prev)
+        self.dt = self.week[self.tgt] - self.week[self.prev]
+        self.targets, self.tinv = np.unique(self.tgt, return_inverse=True)
+
+    def unpack(self, genome):
+        logf = np.append(np.asarray(genome[:-1]), 0.0)
+        half_life = 2.0 ** np.clip(genome[-1], -2, 6)     # 0.25 to 64 weeks
+        return logf, half_life
+
+    def pred_error_pct(self, genome):
+        logf, h = self.unpack(genome)
+        adj = self.y - logf[self.grp_codes]
+        w = 0.5 ** (self.dt / h)
+        pred = np.bincount(self.tinv, w * adj[self.prev]) / np.bincount(self.tinv, w)
+        return 100 * np.sqrt(np.mean((adj[self.targets] - pred) ** 2))
+
+
+def run_ga_recency(prob: RecencyProblem, seed=SEED):
+    random.seed(seed)
+    np.random.seed(seed)
+    tb = base.Toolbox()
+    tb.register("individual", lambda: creator.Individual(
+        [random.uniform(-GENE_RANGE, GENE_RANGE) for _ in prob.groups] + [random.uniform(0, 3)]))
+    tb.register("population", tools.initRepeat, list, tb.individual)
+    tb.register("evaluate", lambda ind: (prob.pred_error_pct(ind),))
+    tb.register("mate", tools.cxBlend, alpha=0.3)
+    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01, indpb=2.0 / prob.n_genes)
+    tb.register("select", tools.selTournament, tournsize=3)
+    pop, hof = tb.population(n=POP), tools.HallOfFame(1)
+    stats = tools.Statistics(lambda ind: ind.fitness.values[0])
+    stats.register("min", np.min)
+    stats.register("median", np.median)
+    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=300,
+                                   stats=stats, halloffame=hof, verbose=False)
+    return hof[0], pd.DataFrame(log)
+
+
+def rankings_current_form(prob: RecencyProblem, best, min_races=3):
+    """Recency-weighted average adjusted time as of NCAAs (the last week)."""
+    logf, h = prob.unpack(best)
+    df = prob.df.assign(adj=prob.y - logf[prob.grp_codes])
+    df["w"] = 0.5 ** ((df["week"].max() - df["week"]) / h)
+    df["wa"] = df["w"] * df["adj"]
+    g = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),
+                                  gender=("gender", "first"), races=("meet_id", "nunique"),
+                                  w=("w", "sum"), wa=("wa", "sum"))
+    g["rating_sec"] = np.exp(g["wa"] / g["w"])
+    out = []
+    for _, sub in g[g.races >= min_races].groupby("gender"):
+        sub = sub.sort_values("rating_sec").drop(columns=["w", "wa"]).copy()
+        sub["rank"] = np.arange(1, len(sub) + 1)
+        sub["rating"] = sub["rating_sec"].map(fmt_time)
+        out.append(sub)
+    return pd.concat(out)
+
+
+# ---------------------------------------------------------------------------
 # 3. Outputs: tables + figures
 # ---------------------------------------------------------------------------
 def factor_table(prob, best, lsq):
@@ -355,6 +437,20 @@ def main():
     rank = rankings(models["Model A"], best_by["Model A"])
     rank.to_csv(RES / "rankings_modelA.csv", float_format="%.1f")
     plot_rankings(rank)
+    # Model C: current form (evolved recency half-life)
+    probC = RecencyProblem(df)
+    bestC, logC = run_ga_recency(probC)
+    _, h = probC.unpack(bestC)
+    season_avg = list(best_by["Model A"][:len(probC.groups)]) + [6.0]
+    summary["Model C"] = dict(genes=probC.n_genes, half_life_weeks=round(float(h), 2),
+                              next_race_error_pct=round(probC.pred_error_pct(bestC), 3),
+                              next_race_error_modelA_64wk_pct=round(
+                                  probC.pred_error_pct(season_avg), 3))
+    logC.to_csv(RES / "ga_log_C.csv", index=False)
+    rankings_current_form(probC, bestC).to_csv(RES / "rankings_modelC.csv",
+                                               float_format="%.1f")
+    print("== Model C ==")
+    print(json.dumps(summary["Model C"], indent=2))
     (RES / "summary.json").write_text(json.dumps(summary, indent=2))
 
     print("\nTop 10 men / women (Model A):")
