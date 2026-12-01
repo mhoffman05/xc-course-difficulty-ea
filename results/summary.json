@@ -1,0 +1,18 @@
+{
+  "Model A": {
+    "genes": 28,
+    "rms_no_adjust_pct": 3.329,
+    "rms_ga_pct": 2.254,
+    "rms_exact_pct": 2.254,
+    "max_factor_gap_ga_vs_exact": 0.0008
+  },
+  "Model B": {
+    "genes": 23,
+    "rms_no_adjust_pct": 3.329,
+    "rms_ga_pct": 2.494,
+    "rms_exact_pct": 2.489,
+    "max_factor_gap_ga_vs_exact": 0.0065,
+    "improvement_pct_per_week_ga": 0.416,
+    "improvement_pct_per_week_exact": 0.441
+  }
+}
