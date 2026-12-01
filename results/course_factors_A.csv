@@ -1,30 +1,29 @@
 course,factor_ga,factor_exact,n_results,date,state,pct_vs_nescac
-Bates Regional Preview,1.0693,1.0691,81,2026-09-05,ME,6.9252
-Aldrich Invitational,1.0322,1.0322,107,2026-09-12,VT,3.2240
-Ken O'Brien Invitational,1.0294,1.0292,27,2026-09-05,MA,2.9428
-SUNY Geneseo Mike Woods Invitational,1.0206,1.0208,7,2026-10-16,NY,2.0625
-NCAA DIII Mideast Region Championships,1.0189,1.0190,83,2026-11-14,CT,1.8937
-Little 3 Championship,1.0166,1.0166,99,2026-09-05,CT,1.6555
-Purple Valley XC Classic,1.0136,1.0137,70,2026-09-19,MA,1.3593
-Lehigh Paul Short Run (College),1.0066,1.0065,86,2026-10-02,PA,0.6558
-Running of the Cows,1.0061,1.0062,91,2026-10-03,MN,0.6080
-MIT Alumni Cross Country Race,1.0045,1.0044,26,2026-09-05,MA,0.4515
-Hamilton College Short Course,1.0022,1.0015,29,2026-09-12,NY,0.2198
-George Suitor Invitational,1.0013,1.0015,71,2026-09-12,CT,0.1339
+Aldrich Invitational,1.0306,1.0323,107,2026-09-12,VT,3.0616
+Ken O'Brien Invitational,1.0284,1.0296,27,2026-09-05,MA,2.8417
+SUNY Geneseo Mike Woods Invitational,1.0193,1.0213,7,2026-10-16,NY,1.9271
+NCAA DIII Mideast Region Championships,1.0179,1.0192,83,2026-11-14,CT,1.7879
+Little 3 Championship,1.0153,1.0169,99,2026-09-05,CT,1.5347
+Purple Valley XC Classic,1.0115,1.0131,70,2026-09-19,MA,1.1516
+Lehigh Paul Short Run (College),1.0092,1.0108,85,2026-10-02,PA,0.9219
+Running of the Cows,1.0050,1.0064,91,2026-10-03,MN,0.4967
+Hamilton College Short Course,1.0023,1.0017,29,2026-09-12,NY,0.2326
+MIT Alumni Cross Country Race,1.0018,1.0041,26,2026-09-05,MA,0.1752
 NESCAC Cross Country Championship,1.0000,1.0000,308,2026-10-31,VT,0.0000
-2026 NEICAAA Cross Country Championships,0.9975,0.9973,38,2026-10-09,NH,-0.2494
-2026 NEWMAC Cross Country Championships,0.9975,0.9973,56,2026-10-31,MA,-0.2538
-53rd UMass Dartmouth Cross Country Invitational,0.9952,0.9953,66,2026-09-19,MA,-0.4848
-NCAA DIII Cross Country Championships,0.9876,0.9876,132,2026-11-21,MN,-1.2408
-2026 Maine State Championships,0.9864,0.9862,125,2026-09-19,ME,-1.3642
-KSC Invitational,0.9861,0.9861,113,2026-10-03,NH,-1.3870
-NCAA DIII Niagara Region Championships,0.9850,0.9843,14,2026-11-14,NY,-1.5045
-Hamilton Invitational,0.9834,0.9826,29,2026-10-10,NY,-1.6617
-Hamilton College Tune-up,0.9809,0.9804,25,2026-10-24,NY,-1.9143
-Cardinal Invitational,0.9743,0.9743,98,2026-09-19,CT,-2.5653
-Connecticut College Invitational,0.9727,0.9727,440,2026-10-17,CT,-2.7339
-James Earley Invitational,0.9676,0.9678,43,2026-10-10,MA,-3.2426
-NCAA DIII Northeast Region Championships,0.9674,0.9672,84,2026-11-14,ME,-3.2601
-D3 Challenge,0.9672,0.9675,26,2026-11-07,CT,-3.2750
-RPI Fairgrounds Showdown,0.9633,0.9628,59,2026-09-26,NY,-3.6655
-CCSU 22nd Annual Mini Meet,0.9399,0.9400,28,2026-10-23,CT,-6.0124
+George Suitor Invitational,0.9995,1.0012,71,2026-09-12,CT,-0.0509
+2026 NEWMAC Cross Country Championships,0.9956,0.9972,56,2026-10-31,MA,-0.4400
+2026 NEICAAA Cross Country Championships,0.9955,0.9970,38,2026-10-09,NH,-0.4491
+53rd UMass Dartmouth Cross Country Invitational,0.9933,0.9951,66,2026-09-19,MA,-0.6699
+NCAA DIII Cross Country Championships,0.9875,0.9890,132,2026-11-21,MN,-1.2515
+2026 Maine State Championships,0.9849,0.9864,122,2026-09-19,ME,-1.5093
+NCAA DIII Niagara Region Championships,0.9848,0.9844,14,2026-11-14,NY,-1.5170
+Hamilton Invitational,0.9835,0.9827,29,2026-10-10,NY,-1.6520
+Hamilton College Tune-up,0.9812,0.9805,25,2026-10-24,NY,-1.8784
+KSC Invitational,0.9795,0.9814,113,2026-10-03,NH,-2.0519
+Cardinal Invitational,0.9735,0.9750,98,2026-09-19,CT,-2.6486
+Connecticut College Invitational,0.9712,0.9727,439,2026-10-17,CT,-2.8792
+NCAA DIII Northeast Region Championships,0.9669,0.9684,84,2026-11-14,ME,-3.3119
+D3 Challenge,0.9654,0.9673,26,2026-11-07,CT,-3.4593
+James Earley Invitational,0.9651,0.9671,43,2026-10-10,MA,-3.4904
+RPI Fairgrounds Showdown,0.9628,0.9631,59,2026-09-26,NY,-3.7177
+CCSU 22nd Annual Mini Meet,0.9378,0.9393,28,2026-10-23,CT,-6.2247

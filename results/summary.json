@@ -1,18 +1,18 @@
 {
   "Model A": {
-    "genes": 28,
-    "rms_no_adjust_pct": 3.329,
-    "rms_ga_pct": 2.254,
-    "rms_exact_pct": 2.254,
-    "max_factor_gap_ga_vs_exact": 0.0008
+    "genes": 27,
+    "rms_no_adjust_pct": 2.761,
+    "rms_ga_pct": 1.884,
+    "rms_exact_pct": 1.883,
+    "max_factor_gap_ga_vs_exact": 0.0023
   },
   "Model B": {
     "genes": 23,
-    "rms_no_adjust_pct": 3.329,
-    "rms_ga_pct": 2.494,
-    "rms_exact_pct": 2.489,
-    "max_factor_gap_ga_vs_exact": 0.0065,
-    "improvement_pct_per_week_ga": 0.416,
-    "improvement_pct_per_week_exact": 0.441
+    "rms_no_adjust_pct": 2.761,
+    "rms_ga_pct": 1.975,
+    "rms_exact_pct": 1.971,
+    "max_factor_gap_ga_vs_exact": 0.0054,
+    "improvement_pct_per_week_ga": 0.175,
+    "improvement_pct_per_week_exact": 0.202
   }
 }

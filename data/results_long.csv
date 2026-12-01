@@ -1,9 +1,7 @@
 athlete,name,team,race_idx,seconds,meet_id,section,distance_m,gender,meet_name,date,venue,state,std_seconds,week
-Adam O'Connor (BO),Adam O'Connor,Bowdoin,11,920.3,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1759.809650443965,0.0
 Adam O'Connor (BO),Adam O'Connor,Bowdoin,23,1742.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1742.2,2.0
 Adam O'Connor (BO),Adam O'Connor,Bowdoin,35,1679.2,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1679.2,4.0
 Adam O'Connor (BO),Adam O'Connor,Bowdoin,37,1699.3,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1699.3,6.0
-Ellie Saksena (BO),Ellie Saksena,Bowdoin,10,771.8,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1436.0641640231768,0.0
 Ellie Saksena (BO),Ellie Saksena,Bowdoin,22,1383.1,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1383.1,2.0
 Ellie Saksena (BO),Ellie Saksena,Bowdoin,34,1361.2,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1361.2,4.0
 Ellie Saksena (BO),Ellie Saksena,Bowdoin,38,1388.1,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1388.1,6.0
@@ -23,67 +21,54 @@ Beth Brown (WP),Beth Brown,WPI,29,1436.1,28445,Women's 6K Individual Results (6k
 Beth Brown (WP),Beth Brown,WPI,38,1508.5,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1508.5,6.0
 Beth Brown (WP),Beth Brown,WPI,41,1469.9,28571,Women 6k Run CC Individual Results (6k),6000.0,F,Cardinal Invitational,2026-09-19,Cardinal Invitational,CT,1469.9,2.0
 Beth Brown (WP),Beth Brown,WPI,52,1605.5,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1605.5,10.0
-Nathaniel Aronson (BA),Nathaniel Aronson,Bates,11,929.1,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1776.637125097781,0.0
 Nathaniel Aronson (BA),Nathaniel Aronson,Bates,23,1509.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1509.3,2.0
 Nathaniel Aronson (BA),Nathaniel Aronson,Bates,39,1473.3,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1473.3,6.0
 Nathaniel Aronson (BA),Nathaniel Aronson,Bates,43,1521.1,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1521.1,8.0
 Nathaniel Aronson (BA),Nathaniel Aronson,Bates,53,1469.8,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1469.8,10.0
 Nathaniel Aronson (BA),Nathaniel Aronson,Bates,60,1521.5,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1521.5,11.0
 Sam Buckley (BA),Sam Buckley,Bates,4,1729.1,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1729.1,3.857142857142857
-Sam Buckley (BA),Sam Buckley,Bates,11,965.0,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1845.285572833235,0.0
 Sam Buckley (BA),Sam Buckley,Bates,23,1617.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1617.2,2.0
 Sam Buckley (BA),Sam Buckley,Bates,37,1554.6,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1554.6,6.0
 Daniel Cassata (BA),Daniel Cassata,Bates,4,1619.4,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1619.4,3.857142857142857
-Daniel Cassata (BA),Daniel Cassata,Bates,11,964.0,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1843.3733598043923,0.0
 Daniel Cassata (BA),Daniel Cassata,Bates,23,1613.4,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1613.4,2.0
 Daniel Cassata (BA),Daniel Cassata,Bates,37,1567.9,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1567.9,6.0
 Daniel Cassata (BA),Daniel Cassata,Bates,43,1596.2,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1596.2,8.0
 Nikhil Chavda (BA),Nikhil Chavda,Bates,4,1579.2,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1579.2,3.857142857142857
-Nikhil Chavda (BA),Nikhil Chavda,Bates,11,964.0,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1843.3733598043923,0.0
 Nikhil Chavda (BA),Nikhil Chavda,Bates,23,1575.9,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1575.9,2.0
 Nikhil Chavda (BA),Nikhil Chavda,Bates,37,1530.8,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1530.8,6.0
 Nikhil Chavda (BA),Nikhil Chavda,Bates,43,1583.5,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1583.5,8.0
-Jack Crum (BA),Jack Crum,Bates,11,928.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1775.298575977591,0.0
 Jack Crum (BA),Jack Crum,Bates,23,1534.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1534.8,2.0
 Jack Crum (BA),Jack Crum,Bates,39,1484.9,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1484.9,6.0
 Jack Crum (BA),Jack Crum,Bates,53,1533.1,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1533.1,10.0
 Jack Crum (BA),Jack Crum,Bates,60,1578.8,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1578.8,11.0
-Miles Logan (BA),Miles Logan,Bates,11,941.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1800.1573453525466,0.0
 Miles Logan (BA),Miles Logan,Bates,23,1555.4,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1555.4,2.0
 Miles Logan (BA),Miles Logan,Bates,39,1489.0,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1489.0,6.0
 Miles Logan (BA),Miles Logan,Bates,43,1534.0,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1534.0,8.0
 Miles Logan (BA),Miles Logan,Bates,53,1472.3,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1472.3,10.0
 Miles Logan (BA),Miles Logan,Bates,60,1501.0,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1501.0,11.0
-Callahan Porter (BA),Callahan Porter,Bates,11,941.1,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1799.5836814438937,0.0
 Callahan Porter (BA),Callahan Porter,Bates,23,1582.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1582.8,2.0
 Callahan Porter (BA),Callahan Porter,Bates,39,1550.6,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1550.6,6.0
 Callahan Porter (BA),Callahan Porter,Bates,43,1632.1,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1632.1,8.0
 Liam Thomson (BA),Liam Thomson,Bates,4,1665.3,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1665.3,3.857142857142857
-Liam Thomson (BA),Liam Thomson,Bates,11,1004.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1921.3916513811755,0.0
 Liam Thomson (BA),Liam Thomson,Bates,23,1653.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1653.8,2.0
 Liam Thomson (BA),Liam Thomson,Bates,37,1573.5,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1573.5,6.0
 Liam Thomson (BA),Liam Thomson,Bates,43,1589.3,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1589.3,8.0
-Gwen Anderson (BA),Gwen Anderson,Bates,10,836.7,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1556.821567813154,0.0
 Gwen Anderson (BA),Gwen Anderson,Bates,22,1327.4,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1327.4,2.0
 Gwen Anderson (BA),Gwen Anderson,Bates,38,1338.0,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1338.0,6.0
 Gwen Anderson (BA),Gwen Anderson,Bates,42,1370.9,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1370.9,8.0
 Gwen Anderson (BA),Gwen Anderson,Bates,52,1347.4,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1347.4,10.0
 Gwen Anderson (BA),Gwen Anderson,Bates,61,1345.8,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1345.8,11.0
 Meadow Gregory (BA),Meadow Gregory,Bates,5,1570.5,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1570.5,3.857142857142857
-Meadow Gregory (BA),Meadow Gregory,Bates,10,914.3,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1701.2094651028642,0.0
 Meadow Gregory (BA),Meadow Gregory,Bates,22,1543.4,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1543.4,2.0
 Meadow Gregory (BA),Meadow Gregory,Bates,36,1458.6,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1458.6,6.0
 Meadow Gregory (BA),Meadow Gregory,Bates,42,1552.7,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1552.7,8.0
 Livi Sonne (BA),Livi Sonne,Bates,5,1463.0,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1463.0,3.857142857142857
-Livi Sonne (BA),Livi Sonne,Bates,10,868.2,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1615.432634367611,0.0
 Livi Sonne (BA),Livi Sonne,Bates,22,1437.2,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1437.2,2.0
 Livi Sonne (BA),Livi Sonne,Bates,36,1428.2,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1428.2,6.0
 Livi Sonne (BA),Livi Sonne,Bates,42,1456.9,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1456.9,8.0
 Ashley Taylor (BA),Ashley Taylor,Bates,5,1683.3,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1683.3,3.857142857142857
-Ashley Taylor (BA),Ashley Taylor,Bates,10,951.5,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1770.4263437005088,0.0
 Ashley Taylor (BA),Ashley Taylor,Bates,22,1589.3,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1589.3,2.0
 Ashley Taylor (BA),Ashley Taylor,Bates,36,1597.4,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1597.4,6.0
-Leah White (BA),Leah White,Bates,10,836.8,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1557.0076346911044,0.0
 Leah White (BA),Leah White,Bates,22,1323.0,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1323.0,2.0
 Leah White (BA),Leah White,Bates,38,1314.8,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1314.8,6.0
 Leah White (BA),Leah White,Bates,42,1320.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1320.6,8.0
@@ -329,21 +314,17 @@ Trip Williams (WP),Trip Williams,WPI,25,1632.1,28362,Men's 8k Individual Results
 Trip Williams (WP),Trip Williams,WPI,28,1598.1,28445,Men's 8K Individual Results (8k),8000.0,M,RPI Fairgrounds Showdown,2026-09-26,RPI Fairgrounds Showdown,NY,1598.1,3.0
 Trip Williams (WP),Trip Williams,WPI,37,1626.2,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1626.2,6.0
 Trip Williams (WP),Trip Williams,WPI,40,1639.4,28571,Men 8k Run CC Individual Results (8k),8000.0,M,Cardinal Invitational,2026-09-19,Cardinal Invitational,CT,1639.4,2.0
-Matthew Servin (BO),Matthew Servin,Bowdoin,11,831.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1590.5787973913832,0.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,23,1537.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1537.3,2.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,35,1500.6,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1500.6,4.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,39,1489.0,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1489.0,6.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,43,1512.6,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1512.6,8.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,53,1466.2,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1466.2,10.0
 Matthew Servin (BO),Matthew Servin,Bowdoin,60,1491.7,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1491.7,11.0
-Seamus McDonough (BO),Seamus McDonough,Bowdoin,11,831.9,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1590.7700186942675,0.0
 Seamus McDonough (BO),Seamus McDonough,Bowdoin,23,1550.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1550.3,2.0
 Seamus McDonough (BO),Seamus McDonough,Bowdoin,35,1499.0,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1499.0,4.0
 Seamus McDonough (BO),Seamus McDonough,Bowdoin,39,1481.0,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1481.0,6.0
 Seamus McDonough (BO),Seamus McDonough,Bowdoin,43,1568.6,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1568.6,8.0
 Seamus McDonough (BO),Seamus McDonough,Bowdoin,53,1517.9,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1517.9,10.0
-Aidan Singer (BO),Aidan Singer,Bowdoin,11,979.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1873.5863256601074,0.0
-Aidan Singer (BO),Aidan Singer,Bowdoin,37,1861.0,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1861.0,6.0
 Ellis Iurilli-Hough (CC),Ellis Iurilli-Hough,Conn College,7,937.8,27937,Men 5k Run CC Individual Results (5k),5000.0,M,George Suitor Invitational,2026-09-12,Wickham Park (CT),CT,1543.396140937568,1.0
 Ellis Iurilli-Hough (CC),Ellis Iurilli-Hough,Conn College,21,1512.3,28165,Mens Navy Championship 8000M Individual Results (8k),8000.0,M,Running of the Cows,2026-10-03,Carleton (MN),MN,1512.3,4.0
 Ellis Iurilli-Hough (CC),Ellis Iurilli-Hough,Conn College,39,1472.1,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1472.1,6.0
@@ -551,18 +532,15 @@ Annabell Sorensen (TR),Annabell Sorensen,Trinity,6,1221.7,27937,Women 5k Run CC 
 Annabell Sorensen (TR),Annabell Sorensen,Trinity,38,1461.0,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1461.0,6.0
 Annabell Sorensen (TR),Annabell Sorensen,Trinity,42,1471.5,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1471.5,8.0
 Annabell Sorensen (TR),Annabell Sorensen,Trinity,51,668.3,28809,Women 3k Run CC Varsity Individual Results (3k),3000.0,F,CCSU 22nd Annual Mini Meet,2026-10-23,CCSU 22nd Annual Mini Meet,CT,1393.359735940243,6.857142857142857
-Francine Miller (BO),Francine Miller,Bowdoin,10,747.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1391.0359795591178,0.0
 Francine Miller (BO),Francine Miller,Bowdoin,22,1342.8,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1342.8,2.0
 Francine Miller (BO),Francine Miller,Bowdoin,34,1369.7,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1369.7,4.0
 Francine Miller (BO),Francine Miller,Bowdoin,38,1321.9,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1321.9,6.0
 Francine Miller (BO),Francine Miller,Bowdoin,42,1365.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1365.6,8.0
 Francine Miller (BO),Francine Miller,Bowdoin,52,1319.9,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1319.9,10.0
 Francine Miller (BO),Francine Miller,Bowdoin,61,1339.3,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1339.3,11.0
-Greta Ahlefeld (BO),Greta Ahlefeld,Bowdoin,10,784.1,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1458.9503900111079,0.0
 Greta Ahlefeld (BO),Greta Ahlefeld,Bowdoin,22,1466.7,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1466.7,2.0
 Greta Ahlefeld (BO),Greta Ahlefeld,Bowdoin,36,1452.2,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1452.2,6.0
 Greta Ahlefeld (BO),Greta Ahlefeld,Bowdoin,42,1476.1,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1476.1,8.0
-Oliver Brandes (BO),Oliver Brandes,Bowdoin,11,831.9,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1590.7700186942675,0.0
 Oliver Brandes (BO),Oliver Brandes,Bowdoin,23,1591.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1591.3,2.0
 Oliver Brandes (BO),Oliver Brandes,Bowdoin,35,1547.5,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1547.5,4.0
 Oliver Brandes (BO),Oliver Brandes,Bowdoin,39,1537.0,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1537.0,6.0
@@ -590,53 +568,41 @@ Andrew Greden (HA),Andrew Greden,Hamilton,16,1566.7,28130,Men's 8K Individual Re
 Andrew Greden (HA),Andrew Greden,Hamilton,18,973.9,28134,Men's 5K Individual Results (5k),5000.0,M,Hamilton College Tune-up,2026-10-24,Hamilton (NY),NY,1602.8081698220276,7.0
 Andrew Greden (HA),Andrew Greden,Hamilton,28,1568.0,28445,Men's 8K Individual Results (8k),8000.0,M,RPI Fairgrounds Showdown,2026-09-26,RPI Fairgrounds Showdown,NY,1568.0,3.0
 Andrew Greden (HA),Andrew Greden,Hamilton,43,1644.9,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1644.9,8.0
-Calvin Burke (BO),Calvin Burke,Bowdoin,11,862.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1649.6661799826238,0.0
 Calvin Burke (BO),Calvin Burke,Bowdoin,23,1738.1,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1738.1,2.0
 Calvin Burke (BO),Calvin Burke,Bowdoin,35,1734.5,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1734.5,4.0
 Calvin Burke (BO),Calvin Burke,Bowdoin,37,1685.3,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1685.3,6.0
 Calvin Burke (BO),Calvin Burke,Bowdoin,43,1733.2,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1733.2,8.0
-Will Downs (BO),Will Downs,Bowdoin,11,853.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1632.4562627230391,0.0
 Will Downs (BO),Will Downs,Bowdoin,23,1671.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1671.2,2.0
 Will Downs (BO),Will Downs,Bowdoin,37,1697.3,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1697.3,6.0
-Cam Meyer (BO),Cam Meyer,Bowdoin,10,743.0,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1382.4769031733874,0.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,22,1328.1,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1328.1,2.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,34,1346.5,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1346.5,4.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,38,1317.1,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1317.1,6.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,42,1377.2,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1377.2,8.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,52,1327.6,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1327.6,10.0
 Cam Meyer (BO),Cam Meyer,Bowdoin,61,1365.3,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1365.3,11.0
-Kaylee Hale (BO),Kaylee Hale,Bowdoin,10,742.9,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1382.2908362954367,0.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,22,1332.5,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1332.5,2.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,34,1331.2,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1331.2,4.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,38,1340.4,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1340.4,6.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,42,1361.4,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1361.4,8.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,52,1336.5,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1336.5,10.0
 Kaylee Hale (BO),Kaylee Hale,Bowdoin,61,1354.1,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1354.1,11.0
-Angelina Hickey (BO),Angelina Hickey,Bowdoin,10,745.1,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1386.3843076103512,0.0
-Angelina Hickey (BO),Angelina Hickey,Bowdoin,22,1326.5,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1326.5,2.0
-Audrey Stevens (BO),Audrey Stevens,Bowdoin,10,760.4,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1414.8525399368018,0.0
 Audrey Stevens (BO),Audrey Stevens,Bowdoin,22,1367.4,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1367.4,2.0
 Audrey Stevens (BO),Audrey Stevens,Bowdoin,38,1408.0,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1408.0,6.0
 Audrey Stevens (BO),Audrey Stevens,Bowdoin,42,1430.7,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1430.7,8.0
-Isabella Ornelas (BO),Isabella Ornelas,Bowdoin,10,801.4,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1491.1399598965716,0.0
 Isabella Ornelas (BO),Isabella Ornelas,Bowdoin,22,1459.2,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1459.2,2.0
 Isabella Ornelas (BO),Isabella Ornelas,Bowdoin,33,1482.6,28536,Women's Open White 6k Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1482.6,4.0
 Isabella Ornelas (BO),Isabella Ornelas,Bowdoin,36,1490.5,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1490.5,6.0
-Kate Gannon (BO),Kate Gannon,Bowdoin,10,777.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1446.856042944315,0.0
 Kate Gannon (BO),Kate Gannon,Bowdoin,22,1415.7,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1415.7,2.0
 Kate Gannon (BO),Kate Gannon,Bowdoin,34,1454.0,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1454.0,4.0
 Kate Gannon (BO),Kate Gannon,Bowdoin,36,1450.6,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1450.6,6.0
 Kate Gannon (BO),Kate Gannon,Bowdoin,42,1522.2,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1522.2,8.0
-Kyra Buckley (BA),Kyra Buckley,Bates,10,868.5,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1615.990835001463,0.0
 Kyra Buckley (BA),Kyra Buckley,Bates,22,1370.6,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1370.6,2.0
 Kyra Buckley (BA),Kyra Buckley,Bates,38,1412.1,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1412.1,6.0
 Kyra Buckley (BA),Kyra Buckley,Bates,42,1441.1,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1441.1,8.0
 Julia Young (BA),Julia Young,Bates,5,1485.9,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1485.9,3.857142857142857
-Julia Young (BA),Julia Young,Bates,10,913.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1699.9069969572097,0.0
 Julia Young (BA),Julia Young,Bates,22,1424.3,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1424.3,2.0
 Julia Young (BA),Julia Young,Bates,36,1431.6,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1431.6,6.0
 Julia Young (BA),Julia Young,Bates,42,1475.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1475.6,8.0
-Mikayla Ferguson (BA),Mikayla Ferguson,Bates,10,849.4,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1580.4520613128873,0.0
 Mikayla Ferguson (BA),Mikayla Ferguson,Bates,22,1353.6,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1353.6,2.0
 Mikayla Ferguson (BA),Mikayla Ferguson,Bates,38,1392.4,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1392.4,6.0
 Mikayla Ferguson (BA),Mikayla Ferguson,Bates,42,1390.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1390.6,8.0
@@ -645,39 +611,32 @@ Mikayla Ferguson (BA),Mikayla Ferguson,Bates,61,1371.1,29068,Women's Race - 6000
 Henry Barron (BA),Henry Barron,Bates,4,1743.4,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1743.4,3.857142857142857
 Henry Barron (BA),Henry Barron,Bates,23,1735.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1735.2,2.0
 Henry Barron (BA),Henry Barron,Bates,37,1645.8,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1645.8,6.0
-Kyle Verner (BA),Kyle Verner,Bates,11,965.2,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1845.6680154390037,0.0
 Kyle Verner (BA),Kyle Verner,Bates,23,1562.9,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1562.9,2.0
 Kyle Verner (BA),Kyle Verner,Bates,39,1539.6,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1539.6,6.0
 Kyle Verner (BA),Kyle Verner,Bates,43,1549.8,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1549.8,8.0
 Kyle Verner (BA),Kyle Verner,Bates,53,1494.9,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1494.9,10.0
 Kyle Verner (BA),Kyle Verner,Bates,60,1541.0,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1541.0,11.0
-JJ Rocha (BA),JJ Rocha,Bates,11,929.1,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1776.637125097781,0.0
 JJ Rocha (BA),JJ Rocha,Bates,23,1555.6,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1555.6,2.0
 JJ Rocha (BA),JJ Rocha,Bates,39,1547.1,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1547.1,6.0
 JJ Rocha (BA),JJ Rocha,Bates,43,1643.7,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1643.7,8.0
-Max Hoffman (BA),Max Hoffman,Bates,11,941.1,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1799.5836814438937,0.0
 Max Hoffman (BA),Max Hoffman,Bates,23,1541.0,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1541.0,2.0
 Max Hoffman (BA),Max Hoffman,Bates,39,1495.3,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1495.3,6.0
 Max Hoffman (BA),Max Hoffman,Bates,43,1508.0,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1508.0,8.0
 Max Hoffman (BA),Max Hoffman,Bates,53,1454.0,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1454.0,10.0
 Max Hoffman (BA),Max Hoffman,Bates,60,1497.9,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1497.9,11.0
-Nate Roberts (BA),Nate Roberts,Bates,11,928.3,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1775.1073546747068,0.0
 Nate Roberts (BA),Nate Roberts,Bates,23,1599.5,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1599.5,2.0
 Nate Roberts (BA),Nate Roberts,Bates,39,1523.6,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1523.6,6.0
 Nate Roberts (BA),Nate Roberts,Bates,43,1571.2,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1571.2,8.0
 Nate Roberts (BA),Nate Roberts,Bates,53,1468.2,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1468.2,10.0
 Nate Roberts (BA),Nate Roberts,Bates,60,1526.0,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1526.0,11.0
 Chris Pottle (BA),Chris Pottle,Bates,4,1667.0,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1667.0,3.857142857142857
-Chris Pottle (BA),Chris Pottle,Bates,11,1005.2,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1922.1565365927129,0.0
 Chris Pottle (BA),Chris Pottle,Bates,23,1735.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1735.3,2.0
 Chris Pottle (BA),Chris Pottle,Bates,37,1603.6,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1603.6,6.0
 Davis Brown (BA),Davis Brown,Bates,4,1590.2,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1590.2,3.857142857142857
-Davis Brown (BA),Davis Brown,Bates,11,964.3,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1843.947023713045,0.0
 Davis Brown (BA),Davis Brown,Bates,23,1628.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1628.2,2.0
 Davis Brown (BA),Davis Brown,Bates,37,1580.4,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1580.4,6.0
 Davis Brown (BA),Davis Brown,Bates,43,1556.6,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1556.6,8.0
 Alex Sandulli (BA),Alex Sandulli,Bates,4,1704.9,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1704.9,3.857142857142857
-Alex Sandulli (BA),Alex Sandulli,Bates,11,1004.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1920.6267661696386,0.0
 Alex Sandulli (BA),Alex Sandulli,Bates,23,1729.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1729.3,2.0
 Alex Sandulli (BA),Alex Sandulli,Bates,37,1633.3,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1633.3,6.0
 Mary Cestaro (MI),Mary Cestaro,Middlebury,12,1397.5,28020,Women 6K Individual Results (6k),6000.0,F,Aldrich Invitational,2026-09-12,Middlebury (VT),VT,1397.5,1.0
@@ -1129,7 +1088,6 @@ Liam Lucas (TU),Liam Lucas,Tufts,35,1550.4,28536,Men's Red Championship 8K Indiv
 Liam Lucas (TU),Liam Lucas,Tufts,37,1568.5,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1568.5,6.0
 Liam Lucas (TU),Liam Lucas,Tufts,49,1572.7,28662,Mens 8K Individual Results (8k),8000.0,M,Purple Valley XC Classic,2026-09-19,Purple Valley XC Classic,MA,1572.7,2.0
 Sophia Miller (BA),Sophia Miller,Bates,5,1657.8,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1657.8,3.857142857142857
-Sophia Miller (BA),Sophia Miller,Bates,10,951.2,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1769.868143066657,0.0
 Sophia Miller (BA),Sophia Miller,Bates,36,1555.9,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1555.9,6.0
 Angus Cook (CO),Angus Cook,Colby,23,1695.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1695.3,2.0
 Angus Cook (CO),Angus Cook,Colby,37,1611.2,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1611.2,6.0
@@ -1176,42 +1134,29 @@ Paige Goodwin (CO),Paige Goodwin,Colby,47,1239.0,28646,Women 5K Individual Resul
 Sadie Abbott (CO),Sadie Abbott,Colby,22,1423.3,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1423.3,2.0
 Sadie Abbott (CO),Sadie Abbott,Colby,36,1495.8,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1495.8,6.0
 Annika Carpenter (BA),Annika Carpenter,Bates,5,1529.5,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1529.5,3.857142857142857
-Annika Carpenter (BA),Annika Carpenter,Bates,10,952.0,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1771.3566780902622,0.0
 Annika Carpenter (BA),Annika Carpenter,Bates,22,1483.8,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1483.8,2.0
 Annika Carpenter (BA),Annika Carpenter,Bates,36,1525.8,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1525.8,6.0
-Annalise Wood (BA),Annalise Wood,Bates,5,1600.7,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1600.7,3.857142857142857
-Annalise Wood (BA),Annalise Wood,Bates,10,913.8,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1700.2791307131108,0.0
-Lily Day (BA),Lily Day,Bates,10,849.4,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1580.4520613128873,0.0
 Lily Day (BA),Lily Day,Bates,22,1353.4,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1353.4,2.0
 Lily Day (BA),Lily Day,Bates,38,1413.5,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1413.5,6.0
-Maeve Ginevan (BA),Maeve Ginevan,Bates,10,913.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1699.9069969572097,0.0
 Maeve Ginevan (BA),Maeve Ginevan,Bates,22,1409.6,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1409.6,2.0
 Maeve Ginevan (BA),Maeve Ginevan,Bates,42,1474.7,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1474.7,8.0
 Alex Rodgers (BA),Alex Rodgers,Bates,4,1617.6,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1617.6,3.857142857142857
-Alex Rodgers (BA),Alex Rodgers,Bates,11,964.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1844.1382450159294,0.0
 Alex Rodgers (BA),Alex Rodgers,Bates,23,1667.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1667.8,2.0
 Alex Rodgers (BA),Alex Rodgers,Bates,37,1600.9,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1600.9,6.0
 Arun Kapoor (BA),Arun Kapoor,Bates,4,1787.2,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1787.2,3.857142857142857
 Arun Kapoor (BA),Arun Kapoor,Bates,37,1719.1,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1719.1,6.0
-Leo Ziff (BA),Leo Ziff,Bates,11,940.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1798.8187962323568,0.0
 Leo Ziff (BA),Leo Ziff,Bates,23,1555.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1555.8,2.0
 Leo Ziff (BA),Leo Ziff,Bates,39,1529.8,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1529.8,6.0
 Leo Ziff (BA),Leo Ziff,Bates,43,1701.3,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1701.3,8.0
-Nick Walker (BA),Nick Walker,Bates,11,929.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1777.2107890064337,0.0
-Nick Walker (BA),Nick Walker,Bates,23,1528.1,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1528.1,2.0
-Colin Manning (BA),Colin Manning,Bates,11,928.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1775.872239886244,0.0
 Colin Manning (BA),Colin Manning,Bates,23,1573.9,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1573.9,2.0
 Colin Manning (BA),Colin Manning,Bates,39,1539.9,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1539.9,6.0
 Colin Manning (BA),Colin Manning,Bates,43,1630.9,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1630.9,8.0
-Jack Overbay (BA),Jack Overbay,Bates,11,1004.2,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1920.2443235638702,0.0
 Jack Overbay (BA),Jack Overbay,Bates,23,1661.0,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1661.0,2.0
 Jack Overbay (BA),Jack Overbay,Bates,37,1637.0,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1637.0,6.0
 Carsten Lyons (BA),Carsten Lyons,Bates,4,1573.9,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1573.9,3.857142857142857
-Carsten Lyons (BA),Carsten Lyons,Bates,11,964.5,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1844.3294663188137,0.0
 Carsten Lyons (BA),Carsten Lyons,Bates,23,1601.0,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1601.0,2.0
 Carsten Lyons (BA),Carsten Lyons,Bates,37,1560.2,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1560.2,6.0
 Evan Giesecke (BA),Evan Giesecke,Bates,4,1601.7,27832,Men's Open Race - 8000 Meters Individual Results (8k),8000.0,M,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1601.7,3.857142857142857
-Evan Giesecke (BA),Evan Giesecke,Bates,11,964.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1844.9031302274664,0.0
 Evan Giesecke (BA),Evan Giesecke,Bates,23,1580.7,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1580.7,2.0
 Evan Giesecke (BA),Evan Giesecke,Bates,37,1526.4,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1526.4,6.0
 Evan Giesecke (BA),Evan Giesecke,Bates,43,1579.1,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1579.1,8.0
@@ -1299,42 +1244,34 @@ Matthew Meerdink (WP),Matthew Meerdink,WPI,39,1511.5,28559,Men 8k Run CC Men's B
 Matthew Meerdink (WP),Matthew Meerdink,WPI,40,1531.1,28571,Men 8k Run CC Individual Results (8k),8000.0,M,Cardinal Invitational,2026-09-19,Cardinal Invitational,CT,1531.1,2.0
 Matthew Meerdink (WP),Matthew Meerdink,WPI,53,1483.6,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1483.6,10.0
 Matthew Meerdink (WP),Matthew Meerdink,WPI,60,1561.4,29068,Men's Race - 8000 Meters Individual Results (8k),8000.0,M,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1561.4,11.0
-Pi Crosby (BO),Pi Crosby,Bowdoin,11,874.3,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1671.8478511171993,0.0
 Pi Crosby (BO),Pi Crosby,Bowdoin,23,1773.2,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1773.2,2.0
 Pi Crosby (BO),Pi Crosby,Bowdoin,35,1654.7,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1654.7,4.0
 Pi Crosby (BO),Pi Crosby,Bowdoin,37,1649.9,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1649.9,6.0
 Pi Crosby (BO),Pi Crosby,Bowdoin,43,1712.0,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1712.0,8.0
-Elliott Fontaine (BO),Elliott Fontaine,Bowdoin,11,834.6,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1595.932993872143,0.0
 Elliott Fontaine (BO),Elliott Fontaine,Bowdoin,23,1561.9,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1561.9,2.0
 Elliott Fontaine (BO),Elliott Fontaine,Bowdoin,35,1594.8,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1594.8,4.0
 Elliott Fontaine (BO),Elliott Fontaine,Bowdoin,39,1604.3,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1604.3,6.0
 Elliott Fontaine (BO),Elliott Fontaine,Bowdoin,43,1663.3,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1663.3,8.0
-Pearce Covert (BO),Pearce Covert,Bowdoin,11,852.9,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1630.9264922999648,0.0
 Pearce Covert (BO),Pearce Covert,Bowdoin,23,1680.0,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1680.0,2.0
 Pearce Covert (BO),Pearce Covert,Bowdoin,35,1608.0,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1608.0,4.0
 Pearce Covert (BO),Pearce Covert,Bowdoin,39,1570.8,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1570.8,6.0
 Pearce Covert (BO),Pearce Covert,Bowdoin,43,1618.8,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1618.8,8.0
 Pearce Covert (BO),Pearce Covert,Bowdoin,53,1602.8,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1602.8,10.0
-Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,11,832.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1591.726125208689,0.0
 Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,23,1638.4,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1638.4,2.0
 Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,35,1584.1,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1584.1,4.0
 Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,39,1545.6,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1545.6,6.0
 Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,43,1605.7,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1605.7,8.0
 Ryan Boulanger (BO),Ryan Boulanger,Bowdoin,53,1549.8,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1549.8,10.0
-Henry Sacco (BO),Henry Sacco,Bowdoin,11,861.9,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1648.1364095595495,0.0
 Henry Sacco (BO),Henry Sacco,Bowdoin,23,1624.6,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1624.6,2.0
 Henry Sacco (BO),Henry Sacco,Bowdoin,39,1635.7,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1635.7,6.0
 Henry Sacco (BO),Henry Sacco,Bowdoin,43,1661.6,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1661.6,8.0
-Alonzo Wickers (BO),Alonzo Wickers,Bowdoin,11,873.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1670.7005232998938,0.0
 Alonzo Wickers (BO),Alonzo Wickers,Bowdoin,37,1652.1,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1652.1,6.0
 Alonzo Wickers (BO),Alonzo Wickers,Bowdoin,43,1652.5,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1652.5,8.0
-Laura White (BO),Laura White,Bowdoin,10,742.7,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1381.9187025395356,0.0
 Laura White (BO),Laura White,Bowdoin,22,1321.8,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1321.8,2.0
 Laura White (BO),Laura White,Bowdoin,38,1300.0,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1300.0,6.0
 Laura White (BO),Laura White,Bowdoin,42,1340.9,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1340.9,8.0
 Laura White (BO),Laura White,Bowdoin,52,1296.4,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1296.4,10.0
 Laura White (BO),Laura White,Bowdoin,61,1313.6,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1313.6,11.0
-Maeve O'Neil (BO),Maeve O'Neil,Bowdoin,10,775.2,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1442.3904378734992,0.0
 Maeve O'Neil (BO),Maeve O'Neil,Bowdoin,34,1425.7,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1425.7,4.0
 Maeve O'Neil (BO),Maeve O'Neil,Bowdoin,38,1404.4,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1404.4,6.0
 Maeve O'Neil (BO),Maeve O'Neil,Bowdoin,42,1472.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1472.6,8.0
@@ -1342,18 +1279,15 @@ Leta Griffith (BO),Leta Griffith,Bowdoin,22,1384.0,28346,Women 6k Run CC Individ
 Leta Griffith (BO),Leta Griffith,Bowdoin,34,1396.3,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1396.3,4.0
 Leta Griffith (BO),Leta Griffith,Bowdoin,38,1397.5,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1397.5,6.0
 Leta Griffith (BO),Leta Griffith,Bowdoin,42,1449.3,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1449.3,8.0
-Lauren Isbell (BO),Lauren Isbell,Bowdoin,10,783.1,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1457.0897212316013,0.0
 Lauren Isbell (BO),Lauren Isbell,Bowdoin,22,1448.6,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1448.6,2.0
 Lauren Isbell (BO),Lauren Isbell,Bowdoin,33,1469.6,28536,Women's Open White 6k Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1469.6,4.0
 Lauren Isbell (BO),Lauren Isbell,Bowdoin,42,1502.8,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1502.8,8.0
-Gwen Purnell (BO),Gwen Purnell,Bowdoin,10,755.5,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1405.7352629172196,0.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,22,1349.2,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1349.2,2.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,34,1321.9,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1321.9,4.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,38,1312.9,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1312.9,6.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,42,1374.0,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1374.0,8.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,52,1350.8,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1350.8,10.0
 Gwen Purnell (BO),Gwen Purnell,Bowdoin,61,1366.7,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1366.7,11.0
-Ulysses O'Rourke (BO),Ulysses O'Rourke,Bowdoin,11,863.4,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1651.0047291028136,0.0
 Ulysses O'Rourke (BO),Ulysses O'Rourke,Bowdoin,23,1641.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1641.8,2.0
 Ulysses O'Rourke (BO),Ulysses O'Rourke,Bowdoin,35,1612.8,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1612.8,4.0
 Ulysses O'Rourke (BO),Ulysses O'Rourke,Bowdoin,39,1584.1,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1584.1,6.0
@@ -1732,7 +1666,6 @@ Caroline Iversen (HA),Caroline Iversen,Hamilton,17,1469.4,28130,Women's 6K Indiv
 Caroline Iversen (HA),Caroline Iversen,Hamilton,19,912.3,28134,Women's 4K Individual Results (4k),4000.0,F,Hamilton College Tune-up,2026-10-24,Hamilton (NY),NY,1402.149784153474,7.0
 Caroline Iversen (HA),Caroline Iversen,Hamilton,29,1387.3,28445,Women's 6K Individual Results (6k),6000.0,F,RPI Fairgrounds Showdown,2026-09-26,RPI Fairgrounds Showdown,NY,1387.3,3.0
 Caroline Iversen (HA),Caroline Iversen,Hamilton,42,1449.5,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1449.5,8.0
-Izzy Cellini (BO),Izzy Cellini,Bowdoin,10,794.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1478.487412195927,0.0
 Izzy Cellini (BO),Izzy Cellini,Bowdoin,22,1462.7,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1462.7,2.0
 Izzy Cellini (BO),Izzy Cellini,Bowdoin,33,1497.8,28536,Women's Open White 6k Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1497.8,4.0
 Izzy Cellini (BO),Izzy Cellini,Bowdoin,36,1450.4,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1450.4,6.0
@@ -1754,41 +1687,34 @@ Adri Ryan (CO),Adri Ryan,Colby,42,1462.0,28639,Women's 6k Championship Individua
 Adri Ryan (CO),Adri Ryan,Colby,47,1215.1,28646,Women 5K Individual Results (5k),5000.0,F,2026 NEICAAA Cross Country Championships,2026-10-09,2026 NEICAAA Cross Country Championships,NH,1474.1583667636394,4.857142857142857
 Freja Skarne (CO),Freja Skarne,Colby,22,1593.3,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1593.3,2.0
 Freja Skarne (CO),Freja Skarne,Colby,47,1344.9,28646,Women 5K Individual Results (5k),5000.0,F,2026 NEICAAA Cross Country Championships,2026-10-09,2026 NEICAAA Cross Country Championships,NH,1631.6316249365639,4.857142857142857
-Charlotte Crum (BA),Charlotte Crum,Bates,10,836.9,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1557.193701569055,0.0
 Charlotte Crum (BA),Charlotte Crum,Bates,22,1299.6,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1299.6,2.0
 Charlotte Crum (BA),Charlotte Crum,Bates,38,1280.0,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1280.0,6.0
 Charlotte Crum (BA),Charlotte Crum,Bates,42,1310.4,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1310.4,8.0
 Charlotte Crum (BA),Charlotte Crum,Bates,52,1268.2,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1268.2,10.0
 Charlotte Crum (BA),Charlotte Crum,Bates,61,1262.6,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1262.6,11.0
-Zoe McCullough (BA),Zoe McCullough,Bates,10,837.0,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1557.3797684470057,0.0
 Zoe McCullough (BA),Zoe McCullough,Bates,22,1317.4,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1317.4,2.0
 Zoe McCullough (BA),Zoe McCullough,Bates,38,1302.5,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1302.5,6.0
 Zoe McCullough (BA),Zoe McCullough,Bates,42,1323.1,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1323.1,8.0
 Zoe McCullough (BA),Zoe McCullough,Bates,52,1297.3,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1297.3,10.0
 Zoe McCullough (BA),Zoe McCullough,Bates,61,1319.4,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1319.4,11.0
-Helen Desmond (BA),Helen Desmond,Bates,10,867.8,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1614.6883668558082,0.0
 Helen Desmond (BA),Helen Desmond,Bates,22,1363.7,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1363.7,2.0
 Helen Desmond (BA),Helen Desmond,Bates,42,1418.8,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1418.8,8.0
 Helen Desmond (BA),Helen Desmond,Bates,52,1361.4,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1361.4,10.0
 Helen Desmond (BA),Helen Desmond,Bates,61,1426.6,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1426.6,11.0
-Shanel Tan (BA),Shanel Tan,Bates,10,849.4,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1580.4520613128873,0.0
 Shanel Tan (BA),Shanel Tan,Bates,22,1391.5,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1391.5,2.0
 Shanel Tan (BA),Shanel Tan,Bates,38,1468.9,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1468.9,6.0
 Ellie Wheeler (BA),Ellie Wheeler,Bates,5,1505.4,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1505.4,3.857142857142857
 Ellie Wheeler (BA),Ellie Wheeler,Bates,36,1412.7,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1412.7,6.0
 Ellie Wheeler (BA),Ellie Wheeler,Bates,42,1496.9,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1496.9,8.0
 Sally Marchesi (BA),Sally Marchesi,Bates,5,1508.4,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1508.4,3.857142857142857
-Sally Marchesi (BA),Sally Marchesi,Bates,10,951.6,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1770.6124105784595,0.0
 Sally Marchesi (BA),Sally Marchesi,Bates,22,1502.1,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1502.1,2.0
 Sally Marchesi (BA),Sally Marchesi,Bates,36,1466.9,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1466.9,6.0
-Hannah Fendler (BA),Hannah Fendler,Bates,10,867.8,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1614.6883668558082,0.0
 Hannah Fendler (BA),Hannah Fendler,Bates,22,1341.1,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1341.1,2.0
 Hannah Fendler (BA),Hannah Fendler,Bates,38,1342.3,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1342.3,6.0
 Hannah Fendler (BA),Hannah Fendler,Bates,42,1369.5,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1369.5,8.0
 Hannah Fendler (BA),Hannah Fendler,Bates,52,1326.3,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1326.3,10.0
 Hannah Fendler (BA),Hannah Fendler,Bates,61,1332.3,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1332.3,11.0
 Carolina Arvold (BA),Carolina Arvold,Bates,5,1396.3,27832,Women's Open Race - 6000 Meters Individual Results (6k),6000.0,F,Lehigh Paul Short Run (College),2026-10-02,Lehigh Paul Short Run (College),PA,1396.3,3.857142857142857
-Carolina Arvold (BA),Carolina Arvold,Bates,10,868.0,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1615.0605006117096,0.0
 Carolina Arvold (BA),Carolina Arvold,Bates,22,1375.5,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1375.5,2.0
 Carolina Arvold (BA),Carolina Arvold,Bates,38,1379.9,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1379.9,6.0
 Carolina Arvold (BA),Carolina Arvold,Bates,42,1422.3,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1422.3,8.0
@@ -1969,54 +1895,42 @@ John DiSturco (CC),John DiSturco,Conn College,21,1596.7,28165,Mens Navy Champion
 John DiSturco (CC),John DiSturco,Conn College,39,1561.5,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1561.5,6.0
 John DiSturco (CC),John DiSturco,Conn College,43,1600.6,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1600.6,8.0
 John DiSturco (CC),John DiSturco,Conn College,55,1632.6,28846,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Mideast Region Championships,2026-11-14,Wickham Park (CT),CT,1632.6,10.0
-Lauren Temple (BO),Lauren Temple,Bowdoin,10,768.7,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1430.2960908067066,0.0
 Lauren Temple (BO),Lauren Temple,Bowdoin,22,1384.3,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1384.3,2.0
 Lauren Temple (BO),Lauren Temple,Bowdoin,34,1446.0,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1446.0,4.0
 Lauren Temple (BO),Lauren Temple,Bowdoin,42,1523.6,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1523.6,8.0
-Elise Casso (BO),Elise Casso,Bowdoin,10,745.3,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1386.7564413662524,0.0
 Elise Casso (BO),Elise Casso,Bowdoin,22,1342.9,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1342.9,2.0
 Elise Casso (BO),Elise Casso,Bowdoin,34,1366.9,28536,Women's Red Championship 6K Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1366.9,4.0
 Elise Casso (BO),Elise Casso,Bowdoin,38,1395.4,28559,Women 6k Run CC Women's Blue Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1395.4,6.0
 Elise Casso (BO),Elise Casso,Bowdoin,42,1407.2,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1407.2,8.0
 Elise Casso (BO),Elise Casso,Bowdoin,52,1360.6,28844,Women 6k Run CC Individual Results (6k),6000.0,F,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1360.6,10.0
 Elise Casso (BO),Elise Casso,Bowdoin,61,1392.3,29068,Women's Race - 6000 Meters Individual Results (6k),6000.0,F,NCAA DIII Cross Country Championships,2026-11-21,Carleton (MN),MN,1392.3,11.0
-Leah McDonnell (BO),Leah McDonnell,Bowdoin,10,790.2,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1470.300469566098,0.0
 Leah McDonnell (BO),Leah McDonnell,Bowdoin,22,1436.0,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1436.0,2.0
 Leah McDonnell (BO),Leah McDonnell,Bowdoin,33,1530.8,28536,Women's Open White 6k Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1530.8,4.0
 Leah McDonnell (BO),Leah McDonnell,Bowdoin,36,1465.0,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1465.0,6.0
-Sadie Bernier (BO),Sadie Bernier,Bowdoin,10,789.5,28016,Women 3340 Meter Run CC Individual Results (3.34k),3340.0,F,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1468.9980014204432,0.0
 Sadie Bernier (BO),Sadie Bernier,Bowdoin,22,1465.5,28346,Women 6k Run CC Individual Results (6k),6000.0,F,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1465.5,2.0
 Sadie Bernier (BO),Sadie Bernier,Bowdoin,33,1475.6,28536,Women's Open White 6k Individual Results (6k),6000.0,F,KSC Invitational,2026-10-03,KSC Invitational,NH,1475.6,4.0
 Sadie Bernier (BO),Sadie Bernier,Bowdoin,36,1421.9,28559,Women 6k Run CC Women's White Individual Results (6k),6000.0,F,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1421.9,6.0
 Sadie Bernier (BO),Sadie Bernier,Bowdoin,42,1467.7,28639,Women's 6k Championship Individual Results (6k),6000.0,F,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1467.7,8.0
-Daniel Smith (BO),Daniel Smith,Bowdoin,11,861.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1647.753966953781,0.0
 Daniel Smith (BO),Daniel Smith,Bowdoin,23,1582.8,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1582.8,2.0
 Daniel Smith (BO),Daniel Smith,Bowdoin,35,1544.8,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1544.8,4.0
 Daniel Smith (BO),Daniel Smith,Bowdoin,39,1575.5,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1575.5,6.0
 Daniel Smith (BO),Daniel Smith,Bowdoin,43,1625.8,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1625.8,8.0
 Daniel Smith (BO),Daniel Smith,Bowdoin,53,1567.6,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1567.6,10.0
-Tyler Huo (BO),Tyler Huo,Bowdoin,11,862.0,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1648.3276308624338,0.0
-Tyler Huo (BO),Tyler Huo,Bowdoin,23,1677.5,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1677.5,2.0
-Rayce Wolff (BO),Rayce Wolff,Bowdoin,11,956.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1829.6054259967245,0.0
 Rayce Wolff (BO),Rayce Wolff,Bowdoin,35,1669.5,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1669.5,4.0
 Rayce Wolff (BO),Rayce Wolff,Bowdoin,37,1633.8,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1633.8,6.0
 Rayce Wolff (BO),Rayce Wolff,Bowdoin,43,1762.7,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1762.7,8.0
-Rylan Jack (BO),Rylan Jack,Bowdoin,11,957.7,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1831.3264177226831,0.0
 Rylan Jack (BO),Rylan Jack,Bowdoin,23,1824.5,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1824.5,2.0
 Rylan Jack (BO),Rylan Jack,Bowdoin,35,1802.8,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1802.8,4.0
 Rylan Jack (BO),Rylan Jack,Bowdoin,37,1746.0,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1746.0,6.0
-Griffin Brown (BO),Griffin Brown,Bowdoin,11,862.2,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1648.7100734682024,0.0
 Griffin Brown (BO),Griffin Brown,Bowdoin,23,1645.3,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1645.3,2.0
 Griffin Brown (BO),Griffin Brown,Bowdoin,35,1599.2,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1599.2,4.0
 Griffin Brown (BO),Griffin Brown,Bowdoin,39,1609.8,28559,Men 8k Run CC Men's Blue Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1609.8,6.0
 Griffin Brown (BO),Griffin Brown,Bowdoin,43,1637.3,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1637.3,8.0
 Griffin Brown (BO),Griffin Brown,Bowdoin,53,1598.5,28844,Men 8k Run CC Individual Results (8k),8000.0,M,NCAA DIII Northeast Region Championships,2026-11-14,Wainwright (ME),ME,1598.5,10.0
-James Cook (BO),James Cook,Bowdoin,11,888.8,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1699.5749400354189,0.0
 James Cook (BO),James Cook,Bowdoin,23,1708.6,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1708.6,2.0
 James Cook (BO),James Cook,Bowdoin,35,1694.1,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1694.1,4.0
 James Cook (BO),James Cook,Bowdoin,37,1674.4,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1674.4,6.0
 James Cook (BO),James Cook,Bowdoin,43,1724.1,28639,Men's 8k Championship Individual Results (8k),8000.0,M,NESCAC Cross Country Championship,2026-10-31,Middlebury (VT),VT,1724.1,8.0
-Eli Bernstein (BO),Eli Bernstein,Bowdoin,11,880.6,28016,Men 4340 Meter Run CC Individual Results (4.34k),4340.0,M,Bates Regional Preview,2026-09-05,Wainwright (ME),ME,1683.8947931989087,0.0
 Eli Bernstein (BO),Eli Bernstein,Bowdoin,23,1738.0,28346,Men 8k Run CC Individual Results (8k),8000.0,M,2026 Maine State Championships,2026-09-19,2026 Maine State Championships,ME,1738.0,2.0
 Eli Bernstein (BO),Eli Bernstein,Bowdoin,35,1681.4,28536,Men's Red Championship 8K Individual Results (8k),8000.0,M,KSC Invitational,2026-10-03,KSC Invitational,NH,1681.4,4.0
 Eli Bernstein (BO),Eli Bernstein,Bowdoin,37,1714.4,28559,Men 8k Run CC Men's White Individual Results (8k),8000.0,M,Connecticut College Invitational,2026-10-17,Connecticut College Invitational,CT,1714.4,6.0
