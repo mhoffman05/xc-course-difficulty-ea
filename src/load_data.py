@@ -1,0 +1,101 @@
+"""
+load_data.py
+------------
+Turns the compact TFRRS scrape (data/tfrrs_2026_compact.txt) into a tidy table:
+one row = one athlete's time in one race.
+
+Also applies Riegel's time–distance relationship so every time is expressed at
+the standard D3 distance (8k men, 6k women):
+
+    T_standard = T_actual * (D_standard / D_actual) ** 1.06
+
+Riegel (1981), "Athletic Records and Human Endurance", American Scientist.
+The 1.06 exponent is his fitted "fatigue factor" for running.
+"""
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+
+RIEGEL_EXPONENT = 1.06
+STANDARD_DIST = {"M": 8000.0, "F": 6000.0}
+
+# Venues that hosted more than one meet this season. Sharing a course factor
+# across these meets is what lets the model separate "hard course" from
+# "the runners got fitter" (see README: the identifiability problem).
+SHARED_VENUES = {
+    "27937": "Wickham Park (CT)", "28846": "Wickham Park (CT)",
+    "28165": "Carleton (MN)", "29068": "Carleton (MN)",
+    "28016": "Wainwright (ME)", "28844": "Wainwright (ME)",
+    "28104": "Hamilton (NY)", "28130": "Hamilton (NY)", "28134": "Hamilton (NY)",
+    "28020": "Middlebury (VT)", "28639": "Middlebury (VT)",
+}
+
+TEAM_NAMES = {"AM": "Amherst", "BA": "Bates", "BO": "Bowdoin", "CO": "Colby",
+              "CC": "Conn College", "HA": "Hamilton", "MI": "Middlebury",
+              "TR": "Trinity", "TU": "Tufts", "WE": "Wesleyan", "WI": "Williams",
+              "MT": "MIT", "WP": "WPI"}
+
+
+def parse_distance(section: str) -> float:
+    """'Men 4340 Meter Run CC Individual Results (4.34k)' -> 4340.0"""
+    m = re.search(r"\(([\d.]+)k\)", section)
+    return float(m.group(1)) * 1000
+
+
+def parse_gender(section: str) -> str:
+    return "F" if re.search(r"wom", section, re.I) else "M"
+
+
+def load(path=DATA / "tfrrs_2026_compact.txt") -> pd.DataFrame:
+    text = Path(path).read_text()
+    races_txt, ath_txt = text.split("#RACES\n")[1].split("#ATHLETES\n")
+
+    races = {}
+    for line in races_txt.strip().splitlines():
+        idx, meet_id, _table, section = line.split("|", 3)
+        races[int(idx)] = dict(meet_id=meet_id, section=section,
+                               distance_m=parse_distance(section),
+                               gender=parse_gender(section))
+
+    rows = []
+    for line in ath_txt.strip().splitlines():
+        team, name, results = line.split("|")
+        name = " ".join(name.split())  # TFRRS has some double spaces
+        for item in results.split(","):
+            r, tenths = map(int, item.split(":"))
+            rows.append(dict(athlete=f"{name} ({team})", name=name,
+                             team=TEAM_NAMES[team], race_idx=r,
+                             seconds=tenths / 10, **races[r]))
+    df = pd.DataFrame(rows)
+
+    meets = pd.read_csv(DATA / "meets_2026.csv", dtype={"meet_id": str})
+    meets["date"] = pd.to_datetime(meets["date"])
+    df = df.merge(meets, on="meet_id", how="left")
+
+    # Riegel: convert every time to the standard distance for that gender
+    std = df["gender"].map(STANDARD_DIST)
+    df["std_seconds"] = df["seconds"] * (std / df["distance_m"]) ** RIEGEL_EXPONENT
+
+    # weeks since the first meet of the season (Sept 5) — used for the
+    # "runners get fitter during the season" challenge goal
+    df["week"] = (df["date"] - df["date"].min()).dt.days / 7.0
+    df["venue"] = df["meet_id"].map(SHARED_VENUES).fillna(df["meet_name"])
+    return df
+
+
+def fmt_time(sec: float) -> str:
+    m, s = divmod(sec, 60)
+    return f"{int(m)}:{s:04.1f}"
+
+
+if __name__ == "__main__":
+    df = load()
+    out = DATA / "results_long.csv"
+    df.to_csv(out, index=False)
+    print(f"{len(df)} results | {df.athlete.nunique()} athletes | "
+          f"{df.meet_id.nunique()} meets | {df.venue.nunique()} venues -> {out}")
