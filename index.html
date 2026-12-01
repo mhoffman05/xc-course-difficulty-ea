@@ -101,12 +101,12 @@ ul.plain li+li{margin-top:8px}
     <p class="lead">A 25:00 isn't always a 25:00. Cross-country courses differ in hills, footing, and weather, and some are short or long, so times from different meets can't be compared directly.</p>
     <p>Can a genetic algorithm learn a difficulty factor for every course, so runners from different meets can be ranked on the same scale? The idea is inspired by <a href="https://www.lacctic.com/" target="_blank" rel="noopener">LACCTiC</a>, built by an alum of my high school.</p>
     <div class="stats">
-      <div><span class="stat-k">Runners</span><span class="stat-v">534</span></div>
-      <div><span class="stat-k">Results</span><span class="stat-v">2,461</span></div>
-      <div><span class="stat-k">Meets</span><span class="stat-v">29</span></div>
+      <div><span class="stat-k">Runners</span><span class="stat-v">529</span></div>
+      <div><span class="stat-k">Results</span><span class="stat-v">2,375</span></div>
+      <div><span class="stat-k">Meets</span><span class="stat-v">28</span></div>
       <div><span class="stat-k">Teams</span><span class="stat-v">13</span></div>
     </div>
-    <p class="note">Data from <a href="https://www.tfrrs.org/" target="_blank" rel="noopener">TFRRS</a>, fall 2026: the 11 NESCAC teams plus MIT and WPI, runners with 2 or more races.</p>
+    <p class="note">Data from <a href="https://www.tfrrs.org/" target="_blank" rel="noopener">TFRRS</a>, fall 2026: the 11 NESCAC teams plus MIT and WPI, runners with 2 or more races. The Bates Regional Preview is left out because Bates ran it as a tempo workout, not a race.</p>
   </div>
 </section>
 
@@ -133,9 +133,9 @@ ul.plain li+li{margin-top:8px}
 <section class="band" id="results">
   <div class="wrap">
     <h2>Results</h2>
-    <p class="lead">Course adjustment cuts the spread in a runner's times from <b>3.3%</b> to <b>2.25%</b>, about a third less noise.</p>
+    <p class="lead">Course adjustment cuts the spread in a runner's times from <b>2.8%</b> to <b>1.9%</b>, about a third less noise.</p>
     <figure>
-      <img src="figures/fitness_over_generations.png" alt="Line chart: fitness drops over generations from about 10 percent to 2.25 percent, below the 3.3 percent no-adjustment line" loading="lazy" />
+      <img src="figures/fitness_over_generations.png" alt="Line chart: fitness drops over generations to 1.9 percent, below the 2.8 percent no-adjustment line" loading="lazy" />
       <figcaption>Fitness over generations. The population converges in about 40 generations. Dotted lines mark the exact best-fit answer, which the GA reaches.</figcaption>
     </figure>
     <figure>
@@ -168,7 +168,7 @@ ul.plain li+li{margin-top:8px}
       <div>
         <p>Positive means slower than the NESCAC course, negative means faster.</p>
         <div class="tablebox" style="margin-top:18px"><table class="data" id="courseTable"><thead><tr><th>Meet</th><th>vs NESCACs</th></tr></thead><tbody><tr><td colspan="2">Loading…</td></tr></tbody></table></div>
-        <p class="note">The Bates Regional Preview (+7%) mixes the course itself, early-season fitness, and Riegel stretching a 4.34k up to 8k.</p>
+        <p class="note">Slowest: Aldrich at Middlebury and Ken O'Brien at UMass. Fastest: CCSU, RPI Fairgrounds, and the D3 Challenge.</p>
       </div>
       <figure style="margin:0">
         <img src="figures/course_factors_A.png" alt="Bar chart of the evolved difficulty factor for each meet" loading="lazy" />
@@ -182,7 +182,7 @@ ul.plain li+li{margin-top:8px}
   <div class="wrap">
     <h2>"So it's like evolving weights for a best-fit function?"</h2>
     <p class="lead">Yes. With this fitness, the problem is a regression: log time = runner ability + course difficulty.</p>
-    <p>That regression has an exact least-squares answer, so I used it to check that the GA works. The biggest gap between the GA's factors and the exact ones is 0.0008. The GA becomes the better tool when the fitness has no exact formula, for example a robust fitness that ignores bad days, a rank-based fitness, per-runner improvement curves, or matching LACCTiC's ratings as a second objective.</p>
+    <p>That regression has an exact least-squares answer, so I used it to check that the GA works. The biggest gap between the GA's factors and the exact ones is 0.0023. The GA becomes the better tool when the fitness has no exact formula, for example a robust fitness that ignores bad days, a rank-based fitness, per-runner improvement curves, or matching LACCTiC's ratings as a second objective.</p>
   </div>
 </section>
 
@@ -190,9 +190,9 @@ ul.plain li+li{margin-top:8px}
   <div class="wrap">
     <h2>Challenges</h2>
     <div class="cards">
-      <div class="card"><h3>Fitness vs. course</h3><p>Each meet happens on one date, so "fast meet" and "runners got fitter" look the same. A second model shares one factor per venue used twice and evolves a weekly improvement rate: about 0.4% per week.</p></div>
+      <div class="card"><h3>Fitness vs. course</h3><p>Each meet happens on one date, so "fast meet" and "runners got fitter" look the same. A second model shares one factor per venue used twice and evolves a weekly improvement rate: about 0.2% per week.</p></div>
       <div class="card"><h3>Correlated genes</h3><p>That improvement gene trades off against every course gene, so mutating one gene at a time stalls just short of the best answer. CMA-ES might do better.</p></div>
-      <div class="card"><h3>Messy data</h3><p>TFRRS pages mix team and individual tables, distances hide in race headings like "(3.34k)", and names have odd spacing.</p></div>
+      <div class="card"><h3>Workouts aren't races</h3><p>Bates ran the Regional Preview as a tempo. Left in, it looked like a course 7% slower than NESCACs and doubled the improvement estimate, so I took it out. TFRRS can't tell a workout from a race.</p></div>
     </div>
     <h3 style="margin-top:56px">Next steps</h3>
     <ul class="plain">
