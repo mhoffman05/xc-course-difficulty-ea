@@ -14,5 +14,11 @@
     "max_factor_gap_ga_vs_exact": 0.0054,
     "improvement_pct_per_week_ga": 0.175,
     "improvement_pct_per_week_exact": 0.202
+  },
+  "Model C": {
+    "genes": 28,
+    "half_life_weeks": 1.53,
+    "next_race_error_pct": 2.278,
+    "next_race_error_modelA_64wk_pct": 2.37
   }
 }
