@@ -96,4 +96,4 @@ python src/scrape_tfrrs.py  # optional: re-scrape TFRRS (be polite)
 * TFRRS: https://www.tfrrs.org/ · LACCTiC: https://www.lacctic.com/
 
 ## GenAI disclosure (draft)
-Claude (Anthropic) was used to scrape the data, draft all code, make the figures, and write this README draft. I still need to review and verify the code, rewrite the README text in my own words, and check every citation.
+Claude (Anthropic) was used to scrape the data, draft all code, make the figures. It drafted this README but I will go back and redo it all in my own words before my interview on December 7
