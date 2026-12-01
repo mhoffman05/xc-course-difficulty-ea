@@ -30,16 +30,17 @@ TFRRS results ──► Riegel distance fix ──► GA evolves course factors 
 
 ## Data
 * Source: [TFRRS](https://www.tfrrs.org/), 2026 season, scraped 11/30/2026.
-* Scope: 534 runners from the 11 NESCAC teams plus MIT and WPI who ran at least 2 races. That gives **2,461 results across 62 races at 29 meets** (mostly New England, plus Lehigh, Hamilton/Geneseo/RPI in NY, and Carleton for Cows and NCAAs).
+* Scope: 529 runners from the 11 NESCAC teams plus MIT and WPI who ran at least 2 races. That gives **2,375 results across 60 races at 28 meets** (mostly New England, plus Lehigh, Hamilton/Geneseo/RPI in NY, and Carleton for Cows and NCAAs).
+* Left out: the Bates Regional Preview (Sept 5). Bates ran it as a tempo workout, not a race, so it would make the course look much slower than it is (see `EXCLUDE_MEETS` in `src/load_data.py`).
 * Men's and women's races at the same meet share one factor. The model assumes it's the same course on the same day.
 
 ## Results so far
 
 | | No adjustment | Model A (per meet) | Model B (per venue + improvement) |
 |---|---|---|---|
-| RMS spread of a runner's times | 3.33 % | **2.25 %** | 2.49 % |
-| GA vs exact least-squares optimum | – | identical (max factor gap 0.0008) | close (gap 0.0065) |
-| Learned fitness improvement | – | – | ≈ 0.42–0.44 % per week |
+| RMS spread of a runner's times | 2.76 % | **1.88 %** | 1.97 % |
+| GA vs exact least-squares optimum | – | essentially identical (max factor gap 0.0023) | close (gap 0.0054) |
+| Learned fitness improvement | – | – | ≈ 0.18–0.20 % per week |
 
 ![fitness](figures/fitness_over_generations.png)
 ![factors](figures/course_factors_A.png)
@@ -58,7 +59,7 @@ Yes. With a squared-error fitness, the problem is a two-way fixed-effects regres
 ## Challenges & what I learned (talking points)
 1. **Identifiability (season fitness vs. course).** If every meet gets its own factor, the model can't tell "fast meet" apart from "runners got fitter by November," because each meet happens on exactly one date. Model B fixes this by sharing a factor across venues used twice (Middlebury ×2, Wickham Park ×2, Carleton ×2, Wainwright ×2, Hamilton ×3) and evolving a global improvement rate.
 2. **Correlated genes slow the GA.** In Model B, the improvement rate trades off against many course genes at once. Per-gene Gaussian mutation struggles to move along that diagonal, so the GA stops slightly short of the optimum. Ideas: CMA-ES (learns correlations), or a bigger σ for that gene.
-3. **Riegel at short distances.** The Bates Regional Preview (4.34k / 3.34k, Sept 5) comes out about 7% "slow." That number mixes the course itself, early-season fitness, and Riegel's extrapolation from a short race up to 8k.
+3. **Workouts aren't races.** The Bates Regional Preview (Sept 5) first came out about 7% "slow," but Bates ran it as a tempo. Including it also doubled the estimated season improvement (0.4% vs 0.2% per week). The model can only learn about courses from real race efforts, so I left that meet out.
 4. **Scraping.** TFRRS tables mix team-score and individual tables. Distances come from headings ("(3.34k)"). Names have odd whitespace.
 
 ## Next steps
