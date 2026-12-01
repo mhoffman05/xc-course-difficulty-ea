@@ -1,0 +1,371 @@
+"""
+xc_ea.py — Evolving cross-country course difficulty factors with a genetic algorithm
+===================================================================================
+
+THE IDEA (in plain words)
+-------------------------
+A 25:00 8k at a hilly course might be a better run than a 24:30 on a flat one.
+Each course (and each race day) gets a "difficulty factor" f:
+
+        adjusted time = Riegel-standardized time / f
+
+f = 1.03 means "this course runs 3% slow." If the factors are right, a runner's
+adjusted times should be about the same at every meet. So we let a genetic
+algorithm (GA) search for the set of factors that makes every runner's adjusted
+times as CONSISTENT as possible.
+
+EVOLUTIONARY COMPUTING MAPPING
+------------------------------
+  * Individual / genome : a list of real numbers, one log-difficulty per course
+                          (Model B adds one extra gene: weekly fitness improvement)
+  * Population          : 300 candidate sets of course factors
+  * Fitness             : RMS spread (in %) of each athlete's adjusted times
+                          around that athlete's own average  -> MINIMIZE
+  * Selection           : tournament (size 3)
+  * Crossover           : blend crossover (cxBlend) — child genes are mixes of parents
+  * Mutation            : Gaussian nudges to a few genes
+  * Elitism             : a Hall of Fame keeps the best individual ever found
+
+  Anchor: the NESCAC Championship course (Middlebury) is fixed at f = 1.000, so
+  every other factor reads as "% slower/faster than NESCACs". Without an anchor
+  the problem has no unique answer (scaling ALL factors by 2 changes nothing).
+
+TWO MODELS
+----------
+  Model A  — one factor per MEET (course + that day's weather/footing).
+  Model B  — one factor per VENUE + a season-long improvement rate g (%/week).
+             (challenge goal). If every meet has its own factor, a "fast meet"
+             and "late-season fitness" look identical, so g can't be learned.
+             Venues used twice (Middlebury, Wickham Park, Carleton, Wainwright,
+             Hamilton) break that tie.
+
+CHECKING THE GA
+---------------
+This particular fitness function (squared error in log-time) has an exact
+least-squares answer, so we compute it with numpy and confirm the GA finds it.
+That is the "is my EA actually working?" sanity check. The GA's value is that the
+fitness function can be swapped for something without a closed form (robust
+losses, rank-based fitness, per-athlete improvement curves, ...).
+
+Run:  python src/xc_ea.py           (from the project root)
+"""
+import json
+import random
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from deap import algorithms, base, creator, tools
+
+sys.path.insert(0, str(Path(__file__).parent))
+from load_data import ROOT, fmt_time, load
+
+FIG = ROOT / "figures"
+RES = ROOT / "results"
+FIG.mkdir(exist_ok=True)
+RES.mkdir(exist_ok=True)
+
+ANCHOR_MEET = "28639"            # NESCAC Championship @ Middlebury
+SEED = 340
+POP, NGEN, CXPB, MUTPB = 300, 250, 0.6, 0.35
+GENE_RANGE = 0.20                # log-factors start in [-0.20, 0.20]  (~ ±22%)
+
+# palette (validated reference categorical slots 1 & 2; neutral inks)
+BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e7e7e7"
+plt.rcParams.update({
+    "font.size": 11, "axes.edgecolor": "#c2c2c2", "axes.labelcolor": INK2,
+    "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
+    "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
+    "grid.linewidth": 0.8, "axes.titleweight": "bold", "axes.titlecolor": INK,
+})
+
+
+# ---------------------------------------------------------------------------
+# 1. Data -> numpy arrays the fitness function can chew through quickly
+# ---------------------------------------------------------------------------
+class Problem:
+    def __init__(self, df: pd.DataFrame, group_col: str, learn_improvement: bool):
+        self.df = df
+        self.learn_improvement = learn_improvement
+        self.group_col = group_col
+        self.y = np.log(df["std_seconds"].to_numpy())          # log std time
+        self.week = df["week"].to_numpy()
+        self.ath_codes, self.athletes = pd.factorize(df["athlete"])
+        self.n_ath = len(self.athletes)
+        self.ath_counts = np.bincount(self.ath_codes)
+
+        anchor_group = df.loc[df.meet_id == ANCHOR_MEET, group_col].iloc[0]
+        groups = sorted(set(df[group_col]) - {anchor_group})
+        self.groups = groups
+        self.anchor_group = anchor_group
+        gidx = {g: i for i, g in enumerate(groups)}
+        # -1 = anchor (log-factor fixed at 0)
+        self.grp_codes = df[group_col].map(lambda g: gidx.get(g, -1)).to_numpy()
+        self.n_genes = len(groups) + (1 if learn_improvement else 0)
+
+    def unpack(self, genome):
+        g = np.asarray(genome)
+        logf = np.append(g[:len(self.groups)], 0.0)      # last slot = anchor
+        rate = g[-1] if self.learn_improvement else 0.0
+        return logf, rate
+
+    def residuals(self, genome):
+        """log adjusted time minus that athlete's own mean."""
+        logf, rate = self.unpack(genome)
+        # adjusted = std / f, and remove fitness gained since week 0
+        adj = self.y - logf[self.grp_codes] + rate * self.week
+        ath_mean = np.bincount(self.ath_codes, adj) / self.ath_counts
+        return adj - ath_mean[self.ath_codes], ath_mean
+
+    def rms_pct(self, genome):
+        r, _ = self.residuals(genome)
+        # correct for degrees of freedom so the number reads like a std. dev.
+        dof = len(r) - self.n_ath
+        return 100 * np.sqrt((r ** 2).sum() / dof)
+
+    def baseline_rms(self):
+        return self.rms_pct(np.zeros(self.n_genes))
+
+    # Exact answer for checking the GA (two-way fixed-effects least squares)
+    def least_squares(self):
+        n = len(self.y)
+        X = np.zeros((n, self.n_ath + self.n_genes))
+        X[np.arange(n), self.ath_codes] = 1.0
+        mask = self.grp_codes >= 0
+        X[np.arange(n)[mask], self.n_ath + self.grp_codes[mask]] = 1.0
+        if self.learn_improvement:
+            X[:, -1] = -self.week
+        beta, *_ = np.linalg.lstsq(X, self.y, rcond=None)
+        return beta[self.n_ath:]
+
+
+# ---------------------------------------------------------------------------
+# 2. The genetic algorithm (DEAP)
+# ---------------------------------------------------------------------------
+creator.create("FitnessMin", base.Fitness, weights=(-1.0,))
+creator.create("Individual", list, fitness=creator.FitnessMin)
+
+
+def run_ga(prob: Problem, seed=SEED):
+    random.seed(seed)
+    np.random.seed(seed)
+    tb = base.Toolbox()
+
+    def make_gene(i):
+        if prob.learn_improvement and i == prob.n_genes - 1:
+            return random.uniform(-0.01, 0.01)            # ±1%/week
+        return random.uniform(-GENE_RANGE, GENE_RANGE)
+
+    tb.register("individual", lambda: creator.Individual(
+        [make_gene(i) for i in range(prob.n_genes)]))
+    tb.register("population", tools.initRepeat, list, tb.individual)
+    tb.register("evaluate", lambda ind: (prob.rms_pct(ind),))
+    tb.register("mate", tools.cxBlend, alpha=0.3)
+    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01,
+                indpb=2.0 / prob.n_genes)
+    tb.register("select", tools.selTournament, tournsize=3)
+
+    pop = tb.population(n=POP)
+    hof = tools.HallOfFame(1)
+    stats = tools.Statistics(lambda ind: ind.fitness.values[0])
+    stats.register("min", np.min)
+    stats.register("avg", np.mean)
+    stats.register("median", np.median)
+
+    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=NGEN,
+                                   stats=stats, halloffame=hof, verbose=False)
+    return hof[0], pd.DataFrame(log)
+
+
+# ---------------------------------------------------------------------------
+# 3. Outputs: tables + figures
+# ---------------------------------------------------------------------------
+def factor_table(prob, best, lsq):
+    logf, rate = prob.unpack(best)
+    lsq_logf = np.append(lsq[:len(prob.groups)], 0.0)
+    names = prob.groups + [prob.anchor_group]
+    col = prob.group_col
+    info = prob.df.groupby(col).agg(n_results=("athlete", "size"),
+                                   date=("date", "min"), state=("state", "first"))
+    t = pd.DataFrame({"course": names, "factor_ga": np.exp(logf),
+                      "factor_exact": np.exp(lsq_logf)}).set_index("course")
+    t = t.join(info).sort_values("factor_ga", ascending=False)
+    t["pct_vs_nescac"] = 100 * (t["factor_ga"] - 1)
+    return t, rate
+
+
+def rankings(prob, best, min_races=3):
+    _, ath_mean = prob.residuals(best)
+    logf, rate = prob.unpack(best)
+    df = prob.df
+    first = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),
+                                     gender=("gender", "first"),
+                                     races=("meet_id", "nunique"))
+    first = first.loc[prob.athletes]
+    # rating = athlete's average adjusted time on a NESCAC-champs-equivalent course.
+    # (with Model B we express it at the date of NESCACs, week 8)
+    week_nescac = df.loc[df.meet_id == ANCHOR_MEET, "week"].iloc[0]
+    first["rating_sec"] = np.exp(ath_mean - rate * week_nescac)
+    out = []
+    for g, sub in first[first.races >= min_races].groupby("gender"):
+        sub = sub.sort_values("rating_sec").copy()
+        sub["rank"] = np.arange(1, len(sub) + 1)
+        sub["rating"] = sub["rating_sec"].map(fmt_time)
+        out.append(sub)
+    return pd.concat(out)
+
+
+def plot_fitness(logs, baselines, exact):
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    for (label, log), color in zip(logs.items(), [BLUE, ORANGE]):
+        ax.plot(log["gen"], log["min"], color=color, lw=2, label=f"{label}: best")
+        ax.plot(log["gen"], log["median"], color=color, lw=1.2, ls="--", alpha=0.8,
+                label=f"{label}: population median")
+        ax.axhline(exact[label], color=color, lw=0.8, ls=":")
+    ax.axhline(baselines["Model A"], color=INK2, lw=1)
+    ax.text(NGEN, baselines["Model A"], " no course\n adjustment", va="center",
+            fontsize=9, color=INK2)
+    ax.set_yscale("log")
+    ax.set_xlabel("Generation")
+    ax.set_ylabel("Fitness: spread of each runner's\nadjusted times (RMS %, lower = better)")
+    ax.set_title("The GA learns course difficulty over generations", loc="left")
+    ax.legend(frameon=False, fontsize=9, ncol=2, loc="upper right")
+    ax.text(0, -0.2, "Dotted lines = exact least-squares optimum (sanity check).",
+            transform=ax.transAxes, fontsize=9, color=INK2)
+    fig.tight_layout()
+    fig.savefig(FIG / "fitness_over_generations.png", dpi=200)
+    plt.close(fig)
+
+
+def plot_factors(table, fname, title):
+    t = table.sort_values("factor_ga")
+    fig, ax = plt.subplots(figsize=(8, 0.32 * len(t) + 1.4))
+    pct = t["pct_vs_nescac"].to_numpy()
+    colors = [ORANGE if p > 0 else BLUE for p in pct]
+    y = np.arange(len(t))
+    ax.barh(y, pct, color=colors, height=0.7)
+    ax.scatter(100 * (t["factor_exact"] - 1), y, marker="|", s=120, color=INK, zorder=3,
+               label="exact least-squares answer")
+    ax.set_yticks(y, [c if len(c) < 42 else c[:40] + "…" for c in t.index], fontsize=9)
+    ax.axvline(0, color="#c2c2c2", lw=1)
+    ax.set_xlabel("% slower (orange) / faster (blue) than the NESCAC Championship course")
+    ax.set_title(title, loc="left")
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(FIG / fname, dpi=200)
+    plt.close(fig)
+
+
+def plot_consistency(prob, best, highlight="Max Hoffman (BA)"):
+    """Before vs after for a handful of runners — the intuition slide."""
+    df = prob.df.copy()
+    logf, rate = prob.unpack(best)
+    df["adj"] = np.exp(prob.y - logf[prob.grp_codes] + rate * prob.week)
+    names = [highlight] + [a for a in ["Dylan Cote (WE)", "Audrey Maclean (MI)",
+                                         "Leah White (BA)"] if a in set(df.athlete)]
+    fig, axes = plt.subplots(1, len(names), figsize=(3.2 * len(names), 3.8), sharey=False)
+    for ax, name in zip(axes, names):
+        s = df[df.athlete == name].sort_values("date")
+        x = np.arange(len(s))
+        ax.plot(x, s["std_seconds"] / 60, "o-", color="#9c9c9c", lw=1.5, ms=7,
+                label="raw (Riegel-standardized)")
+        ax.plot(x, s["adj"] / 60, "o-", color=BLUE, lw=2, ms=7, label="course-adjusted")
+        ax.set_xticks(x, [d.strftime("%-m/%-d") for d in s["date"]], fontsize=8)
+        ax.set_title(name.split(" (")[0], loc="left", fontsize=11)
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: fmt_time(v * 60)[:-2]))
+    axes[0].set_ylabel("8k / 6k equivalent time")
+    axes[0].legend(frameon=False, fontsize=8, loc="best")
+    fig.suptitle("Adjusted times flatten out: same runner, different courses",
+                 x=0.01, ha="left", fontweight="bold", color=INK)
+    fig.tight_layout()
+    fig.savefig(FIG / "before_after_runners.png", dpi=200)
+    plt.close(fig)
+
+
+def plot_rankings(rank, n=15):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.2))
+    for ax, (g, label) in zip(axes, [("M", "Men — 8k"), ("F", "Women — 6k")]):
+        s = rank[rank.gender == g].head(n).iloc[::-1]
+        y = np.arange(len(s))
+        # dot plot (not bars): the axis doesn't start at zero, so bars would mislead
+        ax.hlines(y, s["rating_sec"].min() - 5, s["rating_sec"], color=GRID, lw=1)
+        ax.scatter(s["rating_sec"], y, color=BLUE, s=60, zorder=3,
+                   edgecolor="white", linewidth=2)
+        ax.set_yticks(y, [f"{r}. {nm} ({t})" for r, nm, t in
+                          zip(s["rank"], s["name"], s["team"])], fontsize=9)
+        ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: fmt_time(v)[:-2]))
+        ax.set_title(f"{label} (NESCAC-course equivalent)", loc="left", fontsize=11)
+        ax.grid(axis="y", visible=False)
+    fig.suptitle("Course-neutral rankings, 2026 season (NESCAC + MIT + WPI, 3+ races)",
+                 x=0.01, ha="left", fontweight="bold", color=INK)
+    fig.tight_layout()
+    fig.savefig(FIG / "rankings_top15.png", dpi=200)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+def main():
+    df = load()
+    print(f"Data: {len(df)} results, {df.athlete.nunique()} athletes, "
+          f"{df.meet_id.nunique()} meets\n")
+
+    models = {
+        "Model A": Problem(df, "meet_name", learn_improvement=False),
+        "Model B": Problem(df, "venue", learn_improvement=True),
+    }
+    logs, baselines, exact, summary, best_by = {}, {}, {}, {}, {}
+    for label, prob in models.items():
+        best, log = run_ga(prob)
+        lsq = prob.least_squares()
+        logs[label], best_by[label] = log, best
+        baselines[label] = prob.baseline_rms()
+        exact[label] = prob.rms_pct(lsq)
+        summary[label] = dict(genes=prob.n_genes,
+                              rms_no_adjust_pct=round(baselines[label], 3),
+                              rms_ga_pct=round(prob.rms_pct(best), 3),
+                              rms_exact_pct=round(exact[label], 3),
+                              max_factor_gap_ga_vs_exact=round(float(np.max(np.abs(
+                                  np.exp(np.asarray(best[:len(prob.groups)])) -
+                                  np.exp(lsq[:len(prob.groups)])))), 4))
+        table, rate = factor_table(prob, best, lsq)
+        if prob.learn_improvement:
+            summary[label]["improvement_pct_per_week_ga"] = round(100 * rate, 3)
+            summary[label]["improvement_pct_per_week_exact"] = round(100 * lsq[-1], 3)
+        table.to_csv(RES / f"course_factors_{label[-1]}.csv", float_format="%.4f")
+        log.to_csv(RES / f"ga_log_{label[-1]}.csv", index=False)
+        print(f"== {label} ==")
+        print(json.dumps(summary[label], indent=2))
+
+    plot_fitness(logs, baselines, exact)
+    tA, _ = factor_table(models["Model A"], best_by["Model A"],
+                         models["Model A"].least_squares())
+    plot_factors(tA, "course_factors_A.png",
+                 "Evolved difficulty factor for each 2026 meet (Model A)")
+    tB, _ = factor_table(models["Model B"], best_by["Model B"],
+                         models["Model B"].least_squares())
+    plot_factors(tB, "course_factors_B.png",
+                 "Evolved difficulty per venue, with season improvement (Model B)")
+    plot_consistency(models["Model A"], best_by["Model A"])
+
+    rank = rankings(models["Model A"], best_by["Model A"])
+    rank.to_csv(RES / "rankings_modelA.csv", float_format="%.1f")
+    plot_rankings(rank)
+    (RES / "summary.json").write_text(json.dumps(summary, indent=2))
+
+    print("\nTop 10 men / women (Model A):")
+    for g in "MF":
+        print(rank[rank.gender == g][["rank", "name", "team", "races", "rating"]]
+              .head(10).to_string(index=False))
+    me = rank[rank.name == "Max Hoffman"]
+    if len(me):
+        print(f"\nMax Hoffman: #{int(me['rank'].iloc[0])} of "
+              f"{(rank.gender == 'M').sum()} men, rating {me['rating'].iloc[0]}")
+
+
+if __name__ == "__main__":
+    main()
