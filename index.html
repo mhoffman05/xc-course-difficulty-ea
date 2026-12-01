@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evolving XC Course Difficulty | Max Hoffman</title>
+<meta name="description" content="A genetic algorithm that learns how fast or slow every 2026 New England cross-country course runs, to rank runners on a course-neutral scale." />
+<style>
+:root{--ink:#333;--muted:#666;--dark:#282626;--light:#e6e6e6;--mid:#b9b9b9;--white:#fff;--orange:#f47230;--blue:#257de0;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--wrap:1080px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--mid);padding:18px 24px}
+.topbar-name{text-decoration:none;font-size:16px}
+.topbar-links{display:flex;gap:28px}
+.topbar-links a{text-decoration:none;font-size:15px}
+.topbar-links a:hover{text-decoration:underline}
+.hero{padding:120px 24px 56px;background:var(--dark);color:var(--light)}
+.hero .wrap{max-width:var(--wrap);margin:0 auto}
+.hero-meta{font-size:15px;opacity:.75;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,8vw,96px);font-weight:700;line-height:.98;letter-spacing:-.03em;max-width:980px}
+.hero-sub{font-size:clamp(20px,2.6vw,28px);margin-top:22px;max-width:820px;line-height:1.35}
+.band{padding:96px 24px}
+.band-light{background:var(--light)}
+.wrap{max-width:var(--wrap);margin:0 auto}
+h2{font-size:clamp(40px,5.5vw,60px);font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:32px}
+h3{font-size:24px;font-weight:700;margin-bottom:8px}
+.lead{font-size:clamp(21px,2.4vw,26px);line-height:1.4;margin-bottom:22px;max-width:860px}
+p{max-width:820px}
+p+p{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:24px;border-top:1px solid var(--ink);margin-top:40px}
+.stat-k{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.stat-v{display:block;font-size:44px;font-weight:700;letter-spacing:-.01em}
+.formula{font-size:clamp(20px,2.4vw,26px);border-left:6px solid var(--ink);padding:14px 22px;margin:28px 0;background:var(--white);max-width:820px}
+table.ec{width:100%;border-collapse:collapse;margin-top:12px}
+table.ec th,table.ec td{text-align:left;padding:14px 0;border-top:1px solid var(--mid);vertical-align:baseline;font-size:18px}
+table.ec tr:last-child th,table.ec tr:last-child td{border-bottom:1px solid var(--mid)}
+table.ec th{width:220px}
+figure{margin:40px 0}
+figure img{display:block;width:100%;height:auto;background:var(--white);border:1px solid var(--mid)}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;max-width:820px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
+.controls input{font:inherit;font-size:17px;padding:10px 14px;border:1px solid var(--ink);min-width:260px;flex:1;max-width:420px;background:var(--white)}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{font:inherit;font-size:16px;padding:10px 18px;border:0;background:var(--white);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.tablebox{max-height:560px;overflow:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.data{width:100%;border-collapse:collapse;font-size:16px}
+table.data th{position:sticky;top:0;background:var(--white);text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:1px solid var(--ink)}
+table.data td{padding:9px 8px;border-bottom:1px solid var(--light)}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data tr.me td{background:#fff1e8;font-weight:700}
+.band-light table.data th{background:var(--light)}
+.bar{display:inline-block;height:10px;vertical-align:middle;margin-left:8px}
+.note{font-size:15px;color:var(--muted);margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:12px}
+.card{border-top:1px solid var(--ink);padding-top:16px}
+.card p{font-size:17px}
+.links{list-style:none;margin-top:16px;max-width:780px}
+.links li{border-top:1px solid var(--mid)}
+.links li:last-child{border-bottom:1px solid var(--mid)}
+.links a{display:flex;justify-content:space-between;padding:14px 0;text-decoration:none;font-weight:700}
+.links a:hover{text-decoration:underline}
+ul.plain{margin:12px 0 0 22px;max-width:820px}
+ul.plain li+li{margin-top:8px}
+.footer{background:var(--mid);padding:64px 24px 32px}
+.footer-big{max-width:var(--wrap);margin:0 auto;font-size:clamp(48px,8vw,96px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.footer-small{max-width:var(--wrap);margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ink);font-size:14px}
+@media (max-width:860px){.topbar-links{display:none}.two,.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){body{font-size:17px}.band{padding:72px 16px}.hero{padding:88px 16px 40px}table.ec th{width:120px}.stat-v{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="https://mhoffman05.github.io/" class="topbar-name">← Max Hoffman, portfolio</a>
+  <nav class="topbar-links" aria-label="Sections">
+    <a href="#question">Question</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#rankings">Rankings</a>
+    <a href="#courses">Courses</a>
+    <a href="#challenges">Challenges</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-meta">DCS 340 · Evolutionary Computing · Project III · Fall 2026</p>
+    <h1>Evolving cross-country course difficulty</h1>
+    <p class="hero-sub">A genetic algorithm learns how fast or slow every 2026 New England course runs, so runners can be ranked on one course-neutral scale.</p>
+  </div>
+</section>
+
+<main>
+<section class="band" id="question">
+  <div class="wrap">
+    <h2>The question</h2>
+    <p class="lead">A 25:00 isn't always a 25:00. Cross-country courses differ in hills, footing, and weather, and some are short or long, so times from different meets can't be compared directly.</p>
+    <p>Can a genetic algorithm learn a difficulty factor for every course, so runners from different meets can be ranked on the same scale? The idea is inspired by <a href="https://www.lacctic.com/" target="_blank" rel="noopener">LACCTiC</a>, built by an alum of my high school.</p>
+    <div class="stats">
+      <div><span class="stat-k">Runners</span><span class="stat-v">534</span></div>
+      <div><span class="stat-k">Results</span><span class="stat-v">2,461</span></div>
+      <div><span class="stat-k">Meets</span><span class="stat-v">29</span></div>
+      <div><span class="stat-k">Teams</span><span class="stat-v">13</span></div>
+    </div>
+    <p class="note">Data from <a href="https://www.tfrrs.org/" target="_blank" rel="noopener">TFRRS</a>, fall 2026: the 11 NESCAC teams plus MIT and WPI, runners with 2 or more races.</p>
+  </div>
+</section>
+
+<section class="band band-light" id="method">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Step 1: put every race on the same distance. Step 2: let a GA learn how hard each course is.</p>
+    <div class="formula">Riegel (1981): T<sub>8k</sub> = T × (8000 / D)<sup>1.06</sup></div>
+    <p>Riegel's formula converts every time to 8k for men and 6k for women, which handles short races like a 4.34k. What's left over is the course and the day. Each course gets a difficulty factor <i>f</i>, and <b>adjusted time = standardized time ÷ <i>f</i></b>. If the factors are right, each runner's adjusted times should be about the same from meet to meet.</p>
+    <table class="ec">
+      <tr><th>Genome</th><td>One number per course: its difficulty factor <i>f</i> (stored as log <i>f</i>)</td></tr>
+      <tr><th>Fitness (minimize)</th><td>How much each runner's adjusted times vary around their own average (RMS %)</td></tr>
+      <tr><th>Selection</th><td>Tournament, size 3</td></tr>
+      <tr><th>Crossover</th><td>Blend crossover (child genes are mixes of the parents')</td></tr>
+      <tr><th>Mutation</th><td>Small Gaussian nudges to about 2 genes per child</td></tr>
+      <tr><th>Elitism</th><td>Hall of Fame keeps the best set of factors ever found</td></tr>
+      <tr><th>Settings</th><td>Population 300 · 250 generations · Python + DEAP</td></tr>
+      <tr><th>Anchor</th><td>NESCAC Championship course (Middlebury) fixed at <i>f</i> = 1.000</td></tr>
+    </table>
+    <p class="note">Why the anchor: multiplying every factor by the same number doesn't change the fitness, so one course has to be fixed to get a single answer. It also makes the factors easy to read: "3% slower than NESCACs."</p>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <p class="lead">Course adjustment cuts the spread in a runner's times from <b>3.3%</b> to <b>2.25%</b>, about a third less noise.</p>
+    <figure>
+      <img src="figures/fitness_over_generations.png" alt="Line chart: fitness drops over generations from about 10 percent to 2.25 percent, below the 3.3 percent no-adjustment line" loading="lazy" />
+      <figcaption>Fitness over generations. The population converges in about 40 generations. Dotted lines mark the exact best-fit answer, which the GA reaches.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/before_after_runners.png" alt="Four runners' raw versus course-adjusted times across the season" loading="lazy" />
+      <figcaption>Same runner, different courses. Gray is raw (distance-corrected) and blue is course-adjusted. What's left is mostly real improvement over the season.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band-light" id="rankings">
+  <div class="wrap">
+    <h2>Course-neutral rankings</h2>
+    <p>Each runner's rating is their average adjusted time on a NESCAC-course equivalent (8k men, 6k women). Only runners with 3 or more races are ranked. Search for a name or team.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search a runner or team" aria-label="Search a runner or team" />
+      <div class="seg" role="group" aria-label="Race">
+        <button type="button" data-g="M" aria-pressed="true">Men 8k</button>
+        <button type="button" data-g="F" aria-pressed="false">Women 6k</button>
+      </div>
+    </div>
+    <div class="tablebox"><table class="data" id="rankTable"><thead><tr><th>Rank</th><th>Runner</th><th>Team</th><th>Races</th><th>Rating</th></tr></thead><tbody><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+    <p class="note">Loaded live from <a href="https://github.com/mhoffman05/xc-course-difficulty-ea/blob/main/results/rankings_modelA.csv" target="_blank" rel="noopener">results/rankings_modelA.csv</a>, which updates each time the GA reruns.</p>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <div class="wrap">
+    <h2>What it learned about each course</h2>
+    <div class="two">
+      <div>
+        <p>Positive means slower than the NESCAC course, negative means faster.</p>
+        <div class="tablebox" style="margin-top:18px"><table class="data" id="courseTable"><thead><tr><th>Meet</th><th>vs NESCACs</th></tr></thead><tbody><tr><td colspan="2">Loading…</td></tr></tbody></table></div>
+        <p class="note">The Bates Regional Preview (+7%) mixes the course itself, early-season fitness, and Riegel stretching a 4.34k up to 8k.</p>
+      </div>
+      <figure style="margin:0">
+        <img src="figures/course_factors_A.png" alt="Bar chart of the evolved difficulty factor for each meet" loading="lazy" />
+        <figcaption>Black ticks are the exact least-squares answer; the GA lands on every one.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="check">
+  <div class="wrap">
+    <h2>"So it's like evolving weights for a best-fit function?"</h2>
+    <p class="lead">Yes. With this fitness, the problem is a regression: log time = runner ability + course difficulty.</p>
+    <p>That regression has an exact least-squares answer, so I used it to check that the GA works. The biggest gap between the GA's factors and the exact ones is 0.0008. The GA becomes the better tool when the fitness has no exact formula, for example a robust fitness that ignores bad days, a rank-based fitness, per-runner improvement curves, or matching LACCTiC's ratings as a second objective.</p>
+  </div>
+</section>
+
+<section class="band" id="challenges">
+  <div class="wrap">
+    <h2>Challenges</h2>
+    <div class="cards">
+      <div class="card"><h3>Fitness vs. course</h3><p>Each meet happens on one date, so "fast meet" and "runners got fitter" look the same. A second model shares one factor per venue used twice and evolves a weekly improvement rate: about 0.4% per week.</p></div>
+      <div class="card"><h3>Correlated genes</h3><p>That improvement gene trades off against every course gene, so mutating one gene at a time stalls just short of the best answer. CMA-ES might do better.</p></div>
+      <div class="card"><h3>Messy data</h3><p>TFRRS pages mix team and individual tables, distances hide in race headings like "(3.34k)", and names have odd spacing.</p></div>
+    </div>
+    <h3 style="margin-top:56px">Next steps</h3>
+    <ul class="plain">
+      <li>Compare my rankings with LACCTiC's (rank correlation)</li>
+      <li>Try a robust fitness and see where the GA and least squares disagree</li>
+      <li>Expand to all New England Division III teams</li>
+      <li>Study GA settings: population size, mutation size, tournament size</li>
+    </ul>
+    <ul class="links" style="margin-top:48px">
+      <li><a href="https://github.com/mhoffman05/xc-course-difficulty-ea" target="_blank" rel="noopener"><span>Code, data, and README</span><span>View on GitHub →</span></a></li>
+      <li><a href="https://mhoffman05.github.io/"><span>Back to my portfolio</span><span>mhoffman05.github.io →</span></a></li>
+    </ul>
+    <p class="note" style="margin-top:28px">References: Riegel, P. S. (1981). Athletic records and human endurance. <i>American Scientist</i> 69(3), 285–290. · Fortin et al. (2012). DEAP: Evolutionary algorithms made easy. <i>JMLR</i> 13. · GenAI disclosure: Claude helped scrape the data, write the code, and draft this page.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="footer-big">DCS 340</p>
+  <p class="footer-small">Project III · Max Hoffman · Bates College · Published with GitHub Pages</p>
+</footer>
+
+<script>
+function parseCSV(text) {
+  const rows = [];
+  for (const line of text.trim().split(/\r?\n/)) {
+    const out = []; let cur = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true; else if (c === ",") { out.push(cur); cur = ""; } else cur += c;
+    }
+    out.push(cur); rows.push(out);
+  }
+  const head = rows.shift();
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+let ranks = [], gender = "M";
+function drawRanks() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const rows = ranks.filter(r => r.gender === gender && (!q || (r.name + " " + r.team).toLowerCase().includes(q)));
+  document.querySelector("#rankTable tbody").innerHTML = rows.length ? rows.map(r =>
+    `<tr${r.name === "Max Hoffman" ? ' class="me"' : ""}><td class="num">${esc(r.rank)}</td><td>${esc(r.name)}</td><td>${esc(r.team)}</td><td class="num">${esc(r.races)}</td><td class="num">${esc(r.rating)}</td></tr>`
+  ).join("") : '<tr><td colspan="5">No match.</td></tr>';
+}
+document.getElementById("q").addEventListener("input", drawRanks);
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  gender = b.dataset.g;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  drawRanks();
+}));
+fetch("results/rankings_modelA.csv").then(r => r.text()).then(t => {
+  ranks = parseCSV(t).sort((a, b) => a.gender.localeCompare(b.gender) || (+a.rank - +b.rank));
+  drawRanks();
+}).catch(() => { document.querySelector("#rankTable tbody").innerHTML = '<tr><td colspan="5">Could not load rankings.</td></tr>'; });
+
+fetch("results/course_factors_A.csv").then(r => r.text()).then(t => {
+  const rows = parseCSV(t).map(r => ({ name: r.course, pct: +r.pct_vs_nescac })).sort((a, b) => b.pct - a.pct);
+  const max = Math.max(...rows.map(r => Math.abs(r.pct)));
+  document.querySelector("#courseTable tbody").innerHTML = rows.map(r => {
+    const w = Math.round(60 * Math.abs(r.pct) / max);
+    const col = r.pct > 0 ? "var(--orange)" : "var(--blue)";
+    return `<tr><td>${esc(r.name)}</td><td class="num">${r.pct > 0 ? "+" : ""}${r.pct.toFixed(1)}%<span class="bar" style="width:${w}px;background:${col}"></span></td></tr>`;
+  }).join("");
+}).catch(() => { document.querySelector("#courseTable tbody").innerHTML = '<tr><td colspan="2">Could not load course factors.</td></tr>'; });
+</script>
+</body>
+</html>
