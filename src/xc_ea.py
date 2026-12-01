@@ -261,7 +261,7 @@ def plot_factors(table, fname, title):
     plt.close(fig)
 
 
-def plot_consistency(prob, best, highlight="Max Hoffman (BA)"):
+def plot_consistency(prob, best, highlight="Nate Roberts (BA)"):
     """Before vs after for a handful of runners — the intuition slide."""
     df = prob.df.copy()
     logf, rate = prob.unpack(best)
