@@ -35,6 +35,11 @@ SHARED_VENUES = {
     "28020": "Middlebury (VT)", "28639": "Middlebury (VT)",
 }
 
+# Meets left out of the analysis, with the reason.
+EXCLUDE_MEETS = {
+    "28016": "Bates Regional Preview: run as a tempo workout, not a race",
+}
+
 TEAM_NAMES = {"AM": "Amherst", "BA": "Bates", "BO": "Bowdoin", "CO": "Colby",
               "CC": "Conn College", "HA": "Hamilton", "MI": "Middlebury",
               "TR": "Trinity", "TU": "Tufts", "WE": "Wesleyan", "WI": "Williams",
@@ -76,6 +81,11 @@ def load(path=DATA / "tfrrs_2026_compact.txt") -> pd.DataFrame:
     meets = pd.read_csv(DATA / "meets_2026.csv", dtype={"meet_id": str})
     meets["date"] = pd.to_datetime(meets["date"])
     df = df.merge(meets, on="meet_id", how="left")
+
+    # drop excluded meets, then runners left with fewer than 2 races
+    # (one race can't tell us anything about consistency)
+    df = df[~df["meet_id"].isin(EXCLUDE_MEETS)]
+    df = df[df.groupby("athlete")["meet_id"].transform("nunique") >= 2].reset_index(drop=True)
 
     # Riegel: convert every time to the standard distance for that gender
     std = df["gender"].map(STANDARD_DIST)
