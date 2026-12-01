@@ -42,6 +42,8 @@ TFRRS results ──► Riegel distance fix ──► GA evolves course factors 
 | GA vs exact least-squares optimum | – | essentially identical (max factor gap 0.0023) | close (gap 0.0054) |
 | Learned fitness improvement | – | – | ≈ 0.18–0.20 % per week |
 
+**Model C (current form).** Adds one gene, a recency half-life, and changes the fitness to how well each runner's earlier races predict their next race. That fitness has no closed form, so only the GA can optimize it. Evolved half-life: about 1.5 weeks. Next-race error drops from 2.37% (season average) to 2.28%. Rankings are in `results/rankings_modelC.csv`.
+
 ![fitness](figures/fitness_over_generations.png)
 ![factors](figures/course_factors_A.png)
 ![before/after](figures/before_after_runners.png)
