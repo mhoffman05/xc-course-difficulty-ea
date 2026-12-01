@@ -148,20 +148,39 @@ ul.plain li+li{margin-top:8px}
 <section class="band band-light" id="rankings">
   <div class="wrap">
     <h2>Course-neutral rankings</h2>
-    <p>Each runner's rating is their average adjusted time on a NESCAC-course equivalent (8k men, 6k women). Only runners with 3 or more races are ranked. Search for a name or team.</p>
+    <p>Each runner's rating is an adjusted time on a NESCAC-course equivalent (8k men, 6k women). <b>Season average</b> weights every race equally. <b>Current form</b> weights recent races more, using a half-life the GA evolved (see below). Only runners with 3 or more races are ranked. Search for a name or team.</p>
     <div class="controls">
       <input id="q" type="search" placeholder="Search a runner or team" aria-label="Search a runner or team" />
-      <div class="seg" role="group" aria-label="Race">
+      <div class="seg" role="group" aria-label="Ranking" id="modelSeg">
+        <button type="button" data-m="A" aria-pressed="true">Season average</button>
+        <button type="button" data-m="C" aria-pressed="false">Current form</button>
+      </div>
+      <div class="seg" role="group" aria-label="Race" id="genderSeg">
         <button type="button" data-g="M" aria-pressed="true">Men 8k</button>
         <button type="button" data-g="F" aria-pressed="false">Women 6k</button>
       </div>
     </div>
     <div class="tablebox"><table class="data" id="rankTable"><thead><tr><th>Rank</th><th>Runner</th><th>Team</th><th>Races</th><th>Rating</th></tr></thead><tbody><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
-    <p class="note">Loaded live from <a href="https://github.com/mhoffman05/xc-course-difficulty-ea/blob/main/results/rankings_modelA.csv" target="_blank" rel="noopener">results/rankings_modelA.csv</a>, which updates each time the GA reruns.</p>
+    <p class="note">Loaded live from <a href="https://github.com/mhoffman05/xc-course-difficulty-ea/tree/main/results" target="_blank" rel="noopener">results/</a>, which updates each time the GA reruns.</p>
   </div>
 </section>
 
-<section class="band" id="courses">
+<section class="band" id="current-form">
+  <div class="wrap">
+    <h2>Fixing late-season improvers</h2>
+    <p class="lead">A season average treats a September race the same as NCAAs, so runners who peak late rank too low.</p>
+    <p>Model C adds one gene to the genome: a <b>recency half-life</b>, the number of weeks it takes for a race to count half as much. The fitness changes too. Instead of rewarding consistency, it rewards <b>predicting each runner's next race</b> from their earlier ones. Because the half-life sits inside the weights, there's no exact least-squares answer, so this is a fitness function that needs a search method like the GA.</p>
+    <div class="stats">
+      <div><span class="stat-k">Evolved half-life</span><span class="stat-v">1.5 wk</span></div>
+      <div><span class="stat-k">Next-race error, season avg</span><span class="stat-v">2.37%</span></div>
+      <div><span class="stat-k">Next-race error, Model C</span><span class="stat-v">2.28%</span></div>
+      <div><span class="stat-k">Genes</span><span class="stat-v">28</span></div>
+    </div>
+    <p style="margin-top:28px">It doesn't always move the runner you'd expect. Morgan Eigel (Williams), 4th among these teams at NCAAs, rises from 12th to 5th. Charlotte Crum (Bates), 5th among these teams at NCAAs, drops from 8th to 10th: her regional a week earlier adjusts to 21:52 and now counts heavily, and NCAAs was her only standout race.</p>
+  </div>
+</section>
+
+<section class="band band-light" id="courses">
   <div class="wrap">
     <h2>What it learned about each course</h2>
     <div class="two">
@@ -178,7 +197,7 @@ ul.plain li+li{margin-top:8px}
   </div>
 </section>
 
-<section class="band band-light" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>"So it's like evolving weights for a best-fit function?"</h2>
     <p class="lead">Yes. With this fitness, the problem is a regression: log time = runner ability + course difficulty.</p>
@@ -186,7 +205,7 @@ ul.plain li+li{margin-top:8px}
   </div>
 </section>
 
-<section class="band" id="challenges">
+<section class="band band-light" id="challenges">
   <div class="wrap">
     <h2>Challenges</h2>
     <div class="cards">
@@ -241,15 +260,22 @@ function drawRanks() {
   ).join("") : '<tr><td colspan="5">No match.</td></tr>';
 }
 document.getElementById("q").addEventListener("input", drawRanks);
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#genderSeg button").forEach(b => b.addEventListener("click", () => {
   gender = b.dataset.g;
-  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("#genderSeg button").forEach(x => x.setAttribute("aria-pressed", x === b));
   drawRanks();
 }));
-fetch("results/rankings_modelA.csv").then(r => r.text()).then(t => {
-  ranks = parseCSV(t).sort((a, b) => a.gender.localeCompare(b.gender) || (+a.rank - +b.rank));
-  drawRanks();
-}).catch(() => { document.querySelector("#rankTable tbody").innerHTML = '<tr><td colspan="5">Could not load rankings.</td></tr>'; });
+document.querySelectorAll("#modelSeg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#modelSeg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  loadRanks(b.dataset.m);
+}));
+function loadRanks(m) {
+  fetch("results/rankings_model" + m + ".csv", {cache: "no-cache"}).then(r => r.text()).then(t => {
+    ranks = parseCSV(t).sort((a, b) => a.gender.localeCompare(b.gender) || (+a.rank - +b.rank));
+    drawRanks();
+  }).catch(() => { document.querySelector("#rankTable tbody").innerHTML = '<tr><td colspan="5">Could not load rankings.</td></tr>'; });
+}
+loadRanks("A");
 
 fetch("results/course_factors_A.csv").then(r => r.text()).then(t => {
   const rows = parseCSV(t).map(r => ({ name: r.course, pct: +r.pct_vs_nescac })).sort((a, b) => b.pct - a.pct);
