@@ -1,26 +1,26 @@
-# Max Hoffman DCS 340 Project #3: Evolving Cross-Country Course Difficulty
+# Max Hoffman DCS 340 Project 3: Evolving Cross-Country Course Difficulty Ranking System (Inspired by LACCTiC)
 
-**Live project site:** https://mhoffman05.github.io/xc-course-difficulty-ea/ · **Portfolio:** https://mhoffman05.github.io/
+**Live site:** https://mhoffman05.github.io/xc-course-difficulty-ea/ · **Portfolio:** https://mhoffman05.github.io/
 
-> [YOUR WORDS: 2–3 sentences on why you picked this. You run XC for Bates, LACCTiC was made by an alum of your high school who ran at Williams, and you've always wondered whether a time at one course "counts" as much as a time at another.]
+I picked this project because I'm a runner at Bates, and an alum from my high school who also ran at Williams created a website called LACCTiC, which stands for Logarithmically Adjusted Cross Country Time Comparisons. I was wondering how a numerical optimization method might compare with an evolutionary algorithm for calculating cross-country ratings, and I wanted to try it out. 
 
-## The question
+Main question of project:
 
-Cross-country times aren't directly comparable. Courses differ in hills, footing, turns and weather, and some are short or long. So a 25:00 8k at one meet isn't the same as a 25:00 at another.
+Cross-country times aren't directly comparable because courses differ in hills, surface, and weather on the day. They might even be shorter or longer than the regulation 8k for Division III- a 25:00 8k at one meet isn't the same as a 25:00 at another.
 
-**Can a genetic algorithm learn a difficulty factor for every course, so runners from different meets can be ranked on one course-neutral scale?**
+**Can a genetic algorithm learn a difficulty factor for every course, so runners from different meets can be ranked on one course-neutral scale? Using the NESCAC champ race as a baseline**
 
 ## The data
 
-* Source: [TFRRS](https://www.tfrrs.org/), the 2026 fall season, scraped Nov 30, 2026.
+* Source: [TFRRS](https://www.tfrrs.org/), the 2026 fall season, scraped on Nov 30, 2026.
 * Runners from the 11 NESCAC teams plus MIT and WPI who raced at least twice: **529 runners, 2,375 results, 60 races, 28 meets** (mostly New England, plus Lehigh, Hamilton/Geneseo/RPI in New York, and Carleton for Running of the Cows and NCAAs).
-* Left out: the Bates Regional Preview (Sept 5). Bates ran it as a tempo workout, not a race, so it would make that course look about 7% slower than it is (see `EXCLUDE_MEETS` in `src/load_data.py`).
+* Left out: the Bates Regional Preview (Sept 5) because Bates ran it as a tempo workout, not a race, so it would make that course look about 7% slower than it is (see `EXCLUDE_MEETS` in `src/load_data.py`).
 
 ## How it works (walkthrough)
 
 ### Step 1: put every race on the same distance
 
-D3 men race 8k and women race 6k, but early-season meets can be 4k, 5k or 6k. I use Riegel's time–distance formula to convert every time to the standard distance:
+D3 men race 8k, and women race 6k, but early-season meets can occasionally be 4k, 5k, or 6k. I used Riegel's time–distance formula to convert every time to the standard distance:
 
 ```
 T_standard = T_actual × (D_standard / D_actual) ^ 1.06
@@ -169,8 +169,6 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 * Eiben & Smith, *Introduction to Evolutionary Computing* (real-valued representation and operators)
 * [LACCTiC](https://www.lacctic.com/) (inspiration) and [TFRRS](https://www.tfrrs.org/) (data)
 
-> [YOUR WORDS: add any class notebooks, videos or DataCamp courses you used, with links.]
-
 ## GenAI use
 
-> [YOUR WORDS: describe how you used Claude, in your own words. Facts: Claude scraped the data through the browser, drafted the Python code and comments, made the figures and the project website, drafted this README, set up the GitHub Actions workflow, and explained the code. You chose the topic and the question, decided to exclude the tempo meet, asked for the late-season fix, reviewed the results, and did the final edits on this README and the website.]
+I used Claude to scrape the data from tfrrs and to draft the Python code because it was too advanced for me to understand and write on my own. I also used Claude to draft the website and link it onto my portfolio site. I wrote the README.md myself. I chose the topic and question based on my personal background, and I decided to exclude the tempo meet. I also had to troubleshoot the late-season fix because runners get fitter throughout a season, and I reviewed the draft and final results. However, I relied on Claude a lot for the code so I had to figure out how everything worked afterward.
