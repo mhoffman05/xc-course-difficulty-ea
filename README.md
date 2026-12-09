@@ -2,7 +2,7 @@
 
 **Live project site:** https://mhoffman05.github.io/xc-course-difficulty-ea/ · **Portfolio:** https://mhoffman05.github.io/
 
-> [YOUR WORDS: 2–3 sentences on why you picked this. You run XC for Bates, LACCTiC was made by an alum of your high school who ran at Williams, and you've always wondered whether a time at one course "counts" as much as a time at another.]
+I run cross country for Bates, and I've always wondered whether a time on one course "counts" as much as a time on another. This project was inspired by an alum from my high school who went to Williams and was an Olympic Trials marathoner. He made a website called [LACCTiC](https://www.lacctic.com/) that compares cross-country performances across courses, but I wasn't sure how it worked, so I tried to build my own version with an evolutionary algorithm.
 
 ## The question
 
@@ -59,7 +59,7 @@ If the factors are right, a runner's adjusted times should be about the same fro
 
 **A tiny example of the fitness.** A runner runs 25:00 at Course A and 25:45 at Course B, a 3% difference. If a guess says both courses are neutral, that runner looks inconsistent (bad fitness). If the guess says Course B is 3% slow, both adjusted times become 25:00 (good fitness). The GA searches for the guess that makes all 529 runners look consistent at once.
 
-> [YOUR WORDS: one or two sentences connecting this to class, e.g. how this compares to the GAs we built earlier in the semester, or what "fitness landscape" means here.]
+This is the same loop we've used all semester (population, fitness, selection, variation), but with real-valued genes instead of bits. So crossover blends two parents' numbers and mutation nudges a number a little, instead of flipping bits.
 
 ## Three models
 
@@ -109,11 +109,13 @@ log(time) = runner ability + course difficulty + error
 
 That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), so I use it to check that my GA works. In Model A the GA matches it to within 0.0023. The GA becomes the better tool once the fitness has no exact formula. Model C is an example: the half-life sits inside the weights, so least squares can't solve it and the GA has to search.
 
-> [YOUR WORDS: connect this to the classical optimization module (1D/2D/4D optimization notebooks). When does a closed-form or gradient method beat a GA, and when doesn't it?]
+In the classical optimization module we found minima with exact and gradient-based methods. This project showed me both sides: when the problem is a simple regression, least squares is faster and exact, and the GA is only a check. When the fitness has no formula, like Model C, the GA is the tool that still works.
 
 ## What surprised me
 
-> [YOUR WORDS: this section is where your voice matters most. Ideas: (1) leaving the Bates Preview tempo in made it look 7% slow and doubled the improvement estimate; TFRRS can't tell a workout from a race. (2) Charlotte Crum was 14th at NCAAs but drops in Model C because her regional adjusts to an average time. (3) Morgan Eigel jumps from 12th to 5th in Model C.]
+1. **The Bates Regional Preview first came out 7% slow.** That wasn't the course: our team ran it as a tempo, not a race. Leaving it in also doubled the estimated weekly improvement. TFRRS can't tell a workout from a race, so the model can't either, and I had to take that meet out myself.
+2. **My teammate Charlotte Crum was 14th at NCAAs but only 8th in my rankings.** A season average counts September the same as November, which is unfair to people who peak late. That's why I added Model C.
+3. **Model C didn't fix Charlotte the way I expected.** It moved Morgan Eigel from 12th to 5th, but Charlotte dropped to 10th, because her regional a week before NCAAs looks average once you adjust for the course. Her NCAA race was a breakout the model can't tell apart from a one-off.
 
 ## Challenges
 
@@ -127,7 +129,7 @@ That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), 
 * **Project II (NSGA-II):** there I used random parent selection and NSGA-II's elitist (μ+λ) survivor selection. Here I used tournament selection and generational replacement with a Hall of Fame archive.
 * **Next step that ties back to Project II:** treat consistency and next-race prediction as two objectives and find the Pareto front between them with NSGA-II.
 
-> [YOUR WORDS: anything else from class discussions this connects to.]
+* **Testing against a known answer:** in Project II I checked NSGA-II against ZDT1's known Pareto front before trusting it. Here I checked the GA against the exact least-squares answer. Both times, the known answer is what made me trust the algorithm.
 
 ## Next steps
 
@@ -169,8 +171,9 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 * Eiben & Smith, *Introduction to Evolutionary Computing* (real-valued representation and operators)
 * [LACCTiC](https://www.lacctic.com/) (inspiration) and [TFRRS](https://www.tfrrs.org/) (data)
 
-> [YOUR WORDS: add any class notebooks, videos or DataCamp courses you used, with links.]
+* DCS 340 classical optimization notebooks: [1D optimization](https://colab.research.google.com/drive/16sgAIu7lhkIaABtqX_K0CxMyzV2NoaKa) and [2D, 3D and 4D optimization](https://colab.research.google.com/drive/1kp3mnyP85zYvNWO7Xw_A-H6302OTfF9F)
+* My Project II repo: [multiobjective-evolution](https://github.com/mhoffman05/multiobjective-evolution)
 
 ## GenAI use
 
-> [YOUR WORDS: describe how you used Claude, in your own words. Facts: Claude scraped the data through the browser, drafted the Python code and comments, made the figures and the project website, drafted this README, set up the GitHub Actions workflow, and explained the code. You chose the topic and the question, decided to exclude the tempo meet, asked for the late-season fix, reviewed the results, and did the final edits on this README and the website.]
+I used Claude (Anthropic) throughout this project. Claude collected the TFRRS results through a browser, drafted the Python code and its comments, made the figures and the project website, set up the GitHub Actions workflow, drafted this README, and explained the code to me so I could understand it. I chose the topic and the question, decided to leave out the meet my team ran as a tempo, asked for the late-season fix after noticing the Charlotte problem, checked the results against what I know about these courses, and did the final edits on this README and the website.
