@@ -150,6 +150,61 @@ That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), 
 | `index.html` | The project website (GitHub Pages) |
 | `.github/workflows/run-ga.yml` | Reruns the GA on every push and commits fresh `figures/` and `results/` |
 
+## Code walkthrough: what each part of the code does
+
+*Drafted with Claude as a study guide for me. I'm reviewing and rewriting it in my own words.*
+
+### `src/load_data.py`: from scraped text to a table
+
+1. **`load()`** reads `data/tfrrs_2026_compact.txt`. Each line is one runner and their results (race number : time in tenths of a second). It builds a table where **one row = one runner in one race**.
+2. It adds each meet's date and name from `data/meets_2026.csv`.
+3. It **drops the excluded meet** (`EXCLUDE_MEETS`, the Bates Preview tempo) and drops runners with fewer than 2 races, since one race says nothing about consistency.
+4. **Riegel:** `std_seconds = seconds × (standard distance / actual distance) ^ 1.06` puts every time at 8k (men) or 6k (women).
+5. **`week`** = weeks since the first meet. Model B uses it for "runners get fitter."
+6. **`venue`** gives meets on the same course the same name (`SHARED_VENUES`), so Model B can share one factor per course.
+
+### `src/xc_ea.py`: the genetic algorithm
+
+**Settings at the top:** `POP = 300` individuals, `NGEN = 250` generations, `CXPB = 0.6` crossover chance, `MUTPB = 0.35` mutation chance, `SEED = 340` so every run is the same. `ANCHOR_MEET` is NESCACs, fixed at factor 1.
+
+**`class Problem`** holds the data as numpy arrays so the fitness is fast.
+- `self.y` = log of each standardized time. Logs make "divide by the factor" into "subtract a number."
+- `self.ath_codes` = each runner turned into a number (`pd.factorize`), so numpy can group by runner.
+- `self.grp_codes` = which course (gene) each result belongs to. The anchor gets -1, so it is always 0.
+- **`unpack(genome)`** turns the list of genes into course log-factors (plus the improvement rate in Model B). This is the genotype → phenotype step.
+- **`residuals(genome)`** subtracts each course's log-factor from every time, finds each runner's average adjusted time (`np.bincount`), and returns how far each race is from that runner's own average.
+- **`rms_pct(genome)` = the fitness.** The root-mean-square of those differences, as a percent. Lower = runners look more consistent = better factors.
+- **`least_squares()`** solves the same problem exactly with linear algebra (`np.linalg.lstsq`). Used only to check that the GA found the real best answer.
+
+**`creator.create(...)`** tells DEAP that fitness is one number to **minimize** (`weights=(-1.0,)`) and that an individual is a list of genes.
+
+**`run_ga(prob)`** builds the GA with DEAP's `Toolbox`:
+- `individual` / `population`: 300 random guesses, each gene between -0.20 and 0.20 (about ±22%)
+- `evaluate`: the fitness above
+- `mate` = `cxBlend`: each child gene is a random mix of the two parents' genes (can land a bit outside them)
+- `mutate` = `mutGaussian`: adds small random noise (σ = 0.01, about 1%) to about 2 genes
+- `select` = `selTournament`: pick 3 at random, the best one becomes a parent
+- `HallOfFame(1)`: remembers the best individual ever found (it is not copied back into the population)
+- `eaSimple` runs the loop: select parents → crossover/mutate → evaluate → offspring replace the whole population → repeat 250 times. It returns the best individual and a log of min/avg/median fitness per generation.
+
+**`class RecencyProblem` (Model C)** asks a different question: can a runner's earlier races predict their next one?
+- It lists every (later race, earlier race) pair for each runner.
+- The last gene is log2 of the **half-life**: a race that many weeks old counts half as much (`w = 0.5 ** (weeks apart / half-life)`).
+- **`pred_error_pct`** = the fitness: the weighted average of earlier adjusted times is the prediction. The error is RMS % between prediction and actual. No exact formula exists, so only the GA can solve it.
+- **`run_ga_recency`** is the same GA with this fitness and 300 generations.
+
+**Outputs:**
+- `factor_table`: each course's factor from the GA next to the exact answer
+- `rankings`: each runner's average adjusted time on a NESCAC-equivalent course (Model A)
+- `rankings_current_form`: the same with recent races weighted more (Model C)
+- The `plot_*` functions make the four figures above.
+
+**`main()`** runs everything in order: load data → Models A and B → check against least squares → save factors and logs → figures → rankings → Model C → `results/summary.json`.
+
+### `src/scrape_tfrrs.py`
+
+Downloads the team pages from TFRRS, finds each meet, and saves the individual results tables into the compact text file. You only need it to refresh the data.
+
 ## Run it yourself
 
 ```bash
@@ -168,6 +223,36 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 * DEAP documentation for [`eaSimple`](https://deap.readthedocs.io/en/master/api/algo.html#deap.algorithms.eaSimple) and the [operators](https://deap.readthedocs.io/en/master/api/tools.html) (`selTournament`, `cxBlend`, `mutGaussian`)
 * Eiben & Smith, *Introduction to Evolutionary Computing* (real-valued representation and operators)
 * [LACCTiC](https://www.lacctic.com/) (inspiration) and [TFRRS](https://www.tfrrs.org/) (data)
+
+## Learning resources (to understand the code)
+
+*Links I'm using to study the code. Checked that they open on Dec 9, 2026.*
+
+**DataCamp**
+* [Genetic Algorithm: Complete Guide With Python Implementation](https://www.datacamp.com/tutorial/genetic-algorithm-python): selection, crossover and mutation in Python
+* [Introduction to Optimization in Python](https://www.datacamp.com/courses/introduction-to-optimization-in-python): classical optimization, to compare with the GA
+* [Introduction to NumPy](https://www.datacamp.com/courses/introduction-to-numpy): the arrays the fitness function uses
+* [Data Manipulation with pandas](https://www.datacamp.com/courses/data-manipulation-with-pandas): `load_data.py` (merge, groupby, filtering)
+* [Introduction to Data Visualization with Matplotlib](https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib): the figures
+
+**DEAP documentation**
+* [Overview](https://deap.readthedocs.io/en/master/overview.html): how a DEAP program fits together
+* [Creating Types](https://deap.readthedocs.io/en/master/tutorials/basic/part1.html): `creator`, `FitnessMin`, `Individual`
+* [Operators and Algorithms](https://deap.readthedocs.io/en/master/tutorials/basic/part2.html): `Toolbox`, `register`
+* [`eaSimple`](https://deap.readthedocs.io/en/master/api/algo.html#deap.algorithms.eaSimple): the main loop
+* [`selTournament`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.selTournament), [`cxBlend`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.cxBlend), [`mutGaussian`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.mutGaussian), [`HallOfFame`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.HallOfFame)
+
+**NumPy / pandas**
+* [`numpy.linalg.lstsq`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html): the exact least-squares check
+* [`numpy.bincount`](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html): per-runner averages in the fitness
+* [`pandas.factorize`](https://pandas.pydata.org/docs/reference/api/pandas.factorize.html): runner names to numbers
+
+**Concepts**
+* [Fixed effects model](https://en.wikipedia.org/wiki/Fixed_effects_model): the "runner ability + course difficulty" model behind the least-squares check
+* [Identifiability](https://en.wikipedia.org/wiki/Identifiability): why one course has to be fixed at 1 and why Model B shares venues
+* [Exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing): the idea behind Model C's half-life weights
+* [Forecasting: Principles and Practice, ch. 5 (time series cross-validation, 5.10)](https://otexts.com/fpp3/tscv.html): predicting each race only from earlier races
+* Eiben & Smith, [*Introduction to Evolutionary Computing*](https://link.springer.com/book/10.1007/978-3-662-44874-8) (2nd ed., 2015): the general EA scheme and operators
 
 ## GenAI use
 
