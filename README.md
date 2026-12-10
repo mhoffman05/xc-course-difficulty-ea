@@ -257,3 +257,4 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 ## GenAI use
 
 I used Claude to scrape the data from TFRRS and to draft the Python code because it was too advanced for me to understand and write on my own. I also used Claude to draft the website and link it to my portfolio site. I wrote the README.md myself after Claude made an outline because the rubric allowed it. I chose the topic and question based on my personal background, and I decided to exclude the tempo meet. I also had to troubleshoot the late-season fix because runners get fitter throughout a season, and I reviewed the draft and final results. However, I relied on Claude a lot for the code so I had to figure out how everything worked afterward.
+I also used AI to help find relevant links so that I could understand the code better.
