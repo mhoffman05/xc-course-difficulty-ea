@@ -6,9 +6,9 @@ I picked this project because I'm a runner at Bates, and an alum from my high sc
 
 Main question of project:
 
-Cross-country times aren't directly comparable because courses differ in hills, surface, and weather on the day. They might even be shorter or longer than the regulation 8k for Division III- a 25:00 8k at one meet isn't the same as a 25:00 at another.
+Cross-country times aren't easily comparable because courses differ in hills, surface, and weather on the day. They might even be shorter or longer than the regulation 8k for Division III- a 25:00 8k at one meet isn't the same as a 25:00 at another.
 
-**Can a genetic algorithm learn a difficulty factor for every course, so runners from different meets can be ranked on one course-neutral scale? Using the NESCAC champ race as a baseline**
+** My test will be: can a genetic algorithm develop a difficulty factor for every course using each runner as a gene so runners from different meets can be ranked on a course-neutral scale across a season? Then I'll use the NESCAC champ race as a baseline. **
 
 ## The data
 
