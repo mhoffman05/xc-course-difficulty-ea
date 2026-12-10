@@ -10,7 +10,9 @@ the standard D3 distance (8k men, 6k women):
     T_standard = T_actual * (D_standard / D_actual) ** 1.06
 
 Riegel (1981), "Athletic Records and Human Endurance", American Scientist.
-The 1.06 exponent is his fitted "fatigue factor" for running.
+1.06 is the commonly used "fatigue factor" exponent. In the paper Riegel
+reports about 1.08 for world-class runners and 1.05-1.06 for men aged 40-70,
+so 1.06 is an approximation for non-elite runners.
 """
 import re
 from pathlib import Path
@@ -88,6 +90,9 @@ def load(path=DATA / "tfrrs_2026_compact.txt") -> pd.DataFrame:
     df = df[df.groupby("athlete")["meet_id"].transform("nunique") >= 2].reset_index(drop=True)
 
     # Riegel: convert every time to the standard distance for that gender
+    # (e.g. a men's 8.1k time becomes slightly faster, a 5k much slower). This
+    # is a fixed rule applied BEFORE the GA; the GA then only has to learn what
+    # distance can't explain: hills, footing, weather, a crowded start, ...
     std = df["gender"].map(STANDARD_DIST)
     df["std_seconds"] = df["seconds"] * (std / df["distance_m"]) ** RIEGEL_EXPONENT
 
