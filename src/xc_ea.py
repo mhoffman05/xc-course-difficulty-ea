@@ -16,15 +16,24 @@ times as CONSISTENT as possible.
 
 EVOLUTIONARY COMPUTING MAPPING
 ------------------------------
+(Class connection: this follows the general EC scheme from class / Eiben & Smith
+ ch. 3: representation -> population -> evaluate fitness -> parent selection ->
+ recombination + mutation -> survivor selection -> repeat until termination.)
   * Individual / genome : a list of real numbers, one log-difficulty per course
                           (Model B adds one extra gene: weekly fitness improvement)
+                          -> a real-valued representation, not a bit string
   * Population          : 300 candidate sets of course factors
   * Fitness             : RMS spread (in %) of each athlete's adjusted times
                           around that athlete's own average  -> MINIMIZE
-  * Selection           : tournament (size 3)
+  * Parent selection    : tournament (size 3)
   * Crossover           : blend crossover (cxBlend) — child genes are mixes of parents
   * Mutation            : Gaussian nudges to a few genes
-  * Elitism             : a Hall of Fame keeps the best individual ever found
+  * Survivor selection  : generational: eaSimple replaces the whole population
+                          with the offspring every generation (no elitism)
+  * Hall of Fame        : an archive that remembers the best individual ever
+                          seen. It is NOT put back into the population, so it
+                          records the best answer but does not steer the search.
+  * Termination         : a fixed budget of 250 generations (300 for Model C)
 
   Anchor: the NESCAC Championship course (Middlebury) is fixed at f = 1.000, so
   every other factor reads as "% slower/faster than NESCACs". Without an anchor
@@ -70,7 +79,15 @@ FIG.mkdir(exist_ok=True)
 RES.mkdir(exist_ok=True)
 
 ANCHOR_MEET = "28639"            # NESCAC Championship @ Middlebury
+# A GA is stochastic: different random seeds give (slightly) different runs.
+# Fixing the seed makes every run reproducible, so the figures on the website
+# match the code exactly.
 SEED = 340
+# Hyperparameters (class connection: these are the "knobs" of an EA).
+#   POP   = population size: more individuals = more exploration, slower runs
+#   NGEN  = number of generations (the termination condition)
+#   CXPB  = chance a pair of parents is recombined with crossover
+#   MUTPB = chance an individual is mutated
 POP, NGEN, CXPB, MUTPB = 300, 250, 0.6, 0.35
 GENE_RANGE = 0.20                # log-factors start in [-0.20, 0.20]  (~ ±22%)
 
@@ -87,6 +104,11 @@ plt.rcParams.update({
 # ---------------------------------------------------------------------------
 # 1. Data -> numpy arrays the fitness function can chew through quickly
 # ---------------------------------------------------------------------------
+# Why log times? Course factors are multiplicative (adjusted = time / f). Taking
+# logs turns that into subtraction: log(adjusted) = log(time) - log(f). The genes
+# are log(f), so a gene of 0 means f = 1 (same as NESCACs) and +0.03 means about
+# 3% slower. Working in logs also makes "1% slower" mean the same thing for a
+# 24-minute runner and a 30-minute runner.
 class Problem:
     def __init__(self, df: pd.DataFrame, group_col: str, learn_improvement: bool):
         self.df = df
@@ -94,6 +116,8 @@ class Problem:
         self.group_col = group_col
         self.y = np.log(df["std_seconds"].to_numpy())          # log std time
         self.week = df["week"].to_numpy()
+        # factorize turns each athlete name into an integer code (0, 1, 2, ...)
+        # so numpy can group results by athlete quickly (see np.bincount below)
         self.ath_codes, self.athletes = pd.factorize(df["athlete"])
         self.n_ath = len(self.athletes)
         self.ath_counts = np.bincount(self.ath_codes)
@@ -107,6 +131,9 @@ class Problem:
         self.grp_codes = df[group_col].map(lambda g: gidx.get(g, -1)).to_numpy()
         self.n_genes = len(groups) + (1 if learn_improvement else 0)
 
+    # Genotype -> phenotype (class connection): the genome is just a list of
+    # numbers; unpack() decodes it into what the numbers MEAN (one log course
+    # factor per meet/venue, plus the improvement rate for Model B).
     def unpack(self, genome):
         g = np.asarray(genome)
         logf = np.append(g[:len(self.groups)], 0.0)      # last slot = anchor
@@ -118,12 +145,19 @@ class Problem:
         logf, rate = self.unpack(genome)
         # adjusted = std / f, and remove fitness gained since week 0
         adj = self.y - logf[self.grp_codes] + rate * self.week
+        # np.bincount with weights sums adj for each athlete code; dividing by
+        # the number of races gives every athlete's own average adjusted time
         ath_mean = np.bincount(self.ath_codes, adj) / self.ath_counts
         return adj - ath_mean[self.ath_codes], ath_mean
 
+    # THE FITNESS FUNCTION (class connection: the objective the EA minimizes).
+    # Root-mean-square of the residuals, reported as a percent. Lower = each
+    # runner's adjusted times agree better = the course factors explain more.
     def rms_pct(self, genome):
         r, _ = self.residuals(genome)
         # correct for degrees of freedom so the number reads like a std. dev.
+        # (same idea as Bessel's n-1 correction: each athlete's mean was
+        # estimated from their own races, which uses up one data point each)
         dof = len(r) - self.n_ath
         return 100 * np.sqrt((r ** 2).sum() / dof)
 
@@ -131,6 +165,12 @@ class Problem:
         return self.rms_pct(np.zeros(self.n_genes))
 
     # Exact answer for checking the GA (two-way fixed-effects least squares)
+    # Class connection: classical optimization vs. evolutionary search. This
+    # fitness is a sum of squares that is linear in the genes, so linear algebra
+    # can solve it in one step. Comparing the GA's answer to this one is how we
+    # know the GA converged to the true optimum and not just a decent guess.
+    # X has one column per athlete (their personal average) and one per course
+    # (its log factor); lstsq finds the column weights that best fit log time.
     def least_squares(self):
         n = len(self.y)
         X = np.zeros((n, self.n_ath + self.n_genes))
@@ -146,6 +186,9 @@ class Problem:
 # ---------------------------------------------------------------------------
 # 2. The genetic algorithm (DEAP)
 # ---------------------------------------------------------------------------
+# DEAP's creator builds new classes: weights=(-1.0,) means ONE objective that we
+# want to MINIMIZE (a positive weight would mean maximize). An Individual is a
+# plain Python list of genes with a fitness attached.
 creator.create("FitnessMin", base.Fitness, weights=(-1.0,))
 creator.create("Individual", list, fitness=creator.FitnessMin)
 
@@ -160,22 +203,43 @@ def run_ga(prob: Problem, seed=SEED):
             return random.uniform(-0.01, 0.01)            # ±1%/week
         return random.uniform(-GENE_RANGE, GENE_RANGE)
 
+    # The Toolbox is DEAP's "menu" of operators that eaSimple will call by name.
+    # Initialization: random genomes spread across the allowed range, so the
+    # starting population covers many different guesses (exploration).
     tb.register("individual", lambda: creator.Individual(
         [make_gene(i) for i in range(prob.n_genes)]))
     tb.register("population", tools.initRepeat, list, tb.individual)
+    # DEAP fitness values are tuples, even with a single objective, hence (x,)
     tb.register("evaluate", lambda ind: (prob.rms_pct(ind),))
+    # Recombination: blend crossover (BLX-alpha, Eshelman & Schaffer 1993). Each
+    # child gene is drawn between the two parents' genes, extended by alpha=0.3
+    # of their gap on each side, so children can land slightly outside the
+    # parents too. A standard crossover for real-valued genomes.
     tb.register("mate", tools.cxBlend, alpha=0.3)
+    # Mutation: add Gaussian noise (mean 0, sd 0.01 = about 1% on a factor).
+    # indpb = 2/n_genes, so on average only ~2 genes change per mutation: small
+    # local steps (exploitation), while crossover makes bigger jumps.
     tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01,
                 indpb=2.0 / prob.n_genes)
+    # Parent selection: pick 3 at random, keep the fittest; repeat. Bigger
+    # tournaments = more selection pressure (faster, but risks converging early).
     tb.register("select", tools.selTournament, tournsize=3)
 
     pop = tb.population(n=POP)
+    # Hall of Fame = archive of the single best individual ever evaluated
     hof = tools.HallOfFame(1)
+    # Statistics recorded every generation -> the "fitness over generations" plot
     stats = tools.Statistics(lambda ind: ind.fitness.values[0])
     stats.register("min", np.min)
     stats.register("avg", np.mean)
     stats.register("median", np.median)
 
+    # eaSimple is DEAP's basic generational GA. Each generation it:
+    #   1. selects len(pop) parents with tb.select (tournaments)
+    #   2. clones them and applies crossover (prob. CXPB) and mutation (MUTPB)
+    #   3. evaluates only the offspring whose genes changed
+    #   4. replaces the WHOLE population with the offspring
+    #   5. updates the Hall of Fame and records the statistics
     pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=NGEN,
                                    stats=stats, halloffame=hof, verbose=False)
     return hof[0], pd.DataFrame(log)
@@ -190,6 +254,10 @@ def run_ga(prob: Problem, seed=SEED):
 # old counts half as much. Fitness = how well each runner's earlier races
 # (weighted by h) PREDICT their next race. Because h sits inside the weights,
 # there's no exact least-squares answer here; the GA has to search for it.
+# Class connection: this is where an EA earns its keep. It only needs to be
+# able to SCORE a candidate, not to differentiate or solve the problem.
+# Scoring by "predict the next race from earlier races only" is also a kind of
+# out-of-sample validation: a race is never used to predict itself.
 class RecencyProblem:
     def __init__(self, df):
         df = df.sort_values(["athlete", "date"]).reset_index(drop=True)
@@ -202,6 +270,8 @@ class RecencyProblem:
         self.grp_codes = df["meet_name"].map(lambda g: gidx.get(g, -1)).to_numpy()
         self.n_genes = len(self.groups) + 1          # last gene = log2(half-life)
         # every (target race, earlier race) pair for the same runner
+        # e.g. a runner with races r0, r1, r2 gives pairs (r1<-r0), (r2<-r0),
+        # (r2<-r1): each race is predicted only from the races before it
         tgt, prev = [], []
         for idx in df.groupby("athlete").indices.values():
             for k in range(1, len(idx)):
@@ -213,13 +283,19 @@ class RecencyProblem:
 
     def unpack(self, genome):
         logf = np.append(np.asarray(genome[:-1]), 0.0)
+        # The gene is log2(half-life), so the same small Gaussian mutation is a
+        # sensible step whether h is 1 week or 30. np.clip keeps h in bounds
+        # even if crossover/mutation push the gene outside its starting range.
         half_life = 2.0 ** np.clip(genome[-1], -2, 6)     # 0.25 to 64 weeks
         return logf, half_life
 
     def pred_error_pct(self, genome):
         logf, h = self.unpack(genome)
         adj = self.y - logf[self.grp_codes]
+        # exponential decay: a race dt weeks before the target gets weight
+        # 0.5^(dt/h), i.e. 1 if same week, 0.5 if h weeks old, 0.25 if 2h, ...
         w = 0.5 ** (self.dt / h)
+        # prediction = weighted average of the earlier adjusted times
         pred = np.bincount(self.tinv, w * adj[self.prev]) / np.bincount(self.tinv, w)
         return 100 * np.sqrt(np.mean((adj[self.targets] - pred) ** 2))
 
@@ -228,6 +304,8 @@ def run_ga_recency(prob: RecencyProblem, seed=SEED):
     random.seed(seed)
     np.random.seed(seed)
     tb = base.Toolbox()
+    # Same GA as run_ga(); only the genome (one extra half-life gene, started
+    # between 2^0 = 1 and 2^3 = 8 weeks) and the fitness function change.
     tb.register("individual", lambda: creator.Individual(
         [random.uniform(-GENE_RANGE, GENE_RANGE) for _ in prob.groups] + [random.uniform(0, 3)]))
     tb.register("population", tools.initRepeat, list, tb.individual)
@@ -441,6 +519,8 @@ def main():
     probC = RecencyProblem(df)
     bestC, logC = run_ga_recency(probC)
     _, h = probC.unpack(bestC)
+    # Baseline for comparison: Model A's factors with h = 2^6 = 64 weeks, i.e.
+    # every race counts about equally (a plain season average)
     season_avg = list(best_by["Model A"][:len(probC.groups)]) + [6.0]
     summary["Model C"] = dict(genes=probC.n_genes, half_life_weeks=round(float(h), 2),
                               next_race_error_pct=round(probC.pred_error_pct(bestC), 3),
