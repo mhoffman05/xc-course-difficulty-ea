@@ -8,7 +8,7 @@ Main question of project:
 
 Cross-country times aren't easily comparable because courses differ in hills, surface, and weather on the day. They might even be shorter or longer than the regulation 8k for Division III- a 25:00 8k at one meet isn't the same as a 25:00 at another.
 
-** My test will be: can a genetic algorithm develop a difficulty factor for every course using each runner as a gene so runners from different meets can be ranked on a course-neutral scale across a season? Then I'll use the NESCAC champ race as a baseline. **
+** My test will be: can a genetic algorithm develop a difficulty factor for every course using each course's difficulty factor as a gene so runners from different meets can be ranked on a course-neutral scale across a season? Then I'll use the NESCAC champ race as a baseline. **
 
 ## The data
 
@@ -59,7 +59,7 @@ If the factors are right, a runner's adjusted times should be about the same fro
 
 **A tiny example of the fitness.** A runner runs 25:00 at Course A and 25:45 at Course B, a 3% difference. If a guess says both courses are neutral, that runner looks inconsistent (bad fitness). If the guess says Course B is 3% slow, both adjusted times become 25:00 (good fitness). The GA searches for the guess that makes all 529 runners look consistent at once.
 
-> [YOUR WORDS: one or two sentences connecting this to class, e.g. how this compares to the GAs we built earlier in the semester, or what "fitness landscape" means here.]
+This system works like the GAs we've worked with this semester, but here each gene is a continuous value, not a discrete one, and the fitness landscape represents combinations of course-difficulty factors, including hills/surface/weather. The GA can estimate course difficulty without actually knowing anything about the specific factors by comparing runners against one another.
 
 ## Three models
 
@@ -109,11 +109,11 @@ log(time) = runner ability + course difficulty + error
 
 That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), so I use it to check that my GA works. In Model A the GA matches it to within 0.0023. The GA becomes the better tool once the fitness has no exact formula. Model C is an example: the half-life sits inside the weights, so least squares can't solve it and the GA has to search.
 
-> [YOUR WORDS: connect this to the classical optimization module (1D/2D/4D optimization notebooks). When does a closed-form or gradient method beat a GA, and when doesn't it?]
+This connects to the classical optimization module from project 1 because, in models A/B, it makes more sense to use least squares regression since we can calculate the optimal solution. I wanted to see if an EA can arrive at the same solution without solving for it. Model C shows that evolutionary computing can be useful when we have additional parameters and the problem becomes too complicated for a closed-form solution.
 
 ## What surprised me
 
-> [YOUR WORDS: this section is where your voice matters most. Ideas: (1) leaving the Bates Preview tempo in made it look 7% slow and doubled the improvement estimate; TFRRS can't tell a workout from a race. (2) Charlotte Crum was 14th at NCAAs but drops in Model C because her regional adjusts to an average time. (3) Morgan Eigel jumps from 12th to 5th in Model C.]
+I was surprised by the upsets from these rankings to actual NCAA finishes. Several people seemed to have races that fit their level but still ran significantly above/below their ranking within the region. This raises the question of random day-to-day variation in runners between races. Does this sort of system of equilibrating courses even work?
 
 ## Challenges
 
@@ -127,7 +127,7 @@ That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), 
 * **Project II (NSGA-II):** there I used random parent selection and NSGA-II's elitist (μ+λ) survivor selection. Here I used tournament selection and generational replacement with a Hall of Fame archive.
 * **Next step that ties back to Project II:** treat consistency and next-race prediction as two objectives and find the Pareto front between them with NSGA-II.
 
-> [YOUR WORDS: anything else from class discussions this connects to.]
+All three models try to solve a similar problem, but changing the genes (what they represent) and how fitness is evaluated changes what the results mean. We covered this idea in class- fitness parameters matter. EX: Model A rewards consistency and Model C rewards predictive accuracy. In my Project 2 on multi-objective evolution, the two objectives might conflict. I wonder what would happen if I used NSGA-II to explore trade-offs between rating courses and predicting future performances. LACCTiC does both of these in the current version.
 
 ## Next steps
 
@@ -256,4 +256,4 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 
 ## GenAI use
 
-I used Claude to scrape the data from tfrrs and to draft the Python code because it was too advanced for me to understand and write on my own. I also used Claude to draft the website and link it onto my portfolio site. I wrote the README.md myself. I chose the topic and question based on my personal background, and I decided to exclude the tempo meet. I also had to troubleshoot the late-season fix because runners get fitter throughout a season, and I reviewed the draft and final results. However, I relied on Claude a lot for the code so I had to figure out how everything worked afterward.
+I used Claude to scrape the data from TFRRS and to draft the Python code because it was too advanced for me to understand and write on my own. I also used Claude to draft the website and link it to my portfolio site. I wrote the README.md myself after Claude made an outline because the rubric allowed it. I chose the topic and question based on my personal background, and I decided to exclude the tempo meet. I also had to troubleshoot the late-season fix because runners get fitter throughout a season, and I reviewed the draft and final results. However, I relied on Claude a lot for the code so I had to figure out how everything worked afterward.
