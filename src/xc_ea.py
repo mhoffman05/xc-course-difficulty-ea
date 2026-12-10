@@ -109,60 +109,60 @@ plt.rcParams.update({
 # are log(f), so a gene of 0 means f = 1 (same as NESCACs) and +0.03 means about
 # 3% slower. Working in logs also makes "1% slower" mean the same thing for a
 # 24-minute runner and a 30-minute runner.
-class Problem:
-    def __init__(self, df: pd.DataFrame, group_col: str, learn_improvement: bool):
-        self.df = df
-        self.learn_improvement = learn_improvement
-        self.group_col = group_col
-        self.y = np.log(df["std_seconds"].to_numpy())          # log std time
-        self.week = df["week"].to_numpy()
+class Problem:  # the problem for Models A and B (data + fitness)
+    def __init__(self, df: pd.DataFrame, group_col: str, learn_improvement: bool):  # group_col: 'meet_name' (A) or 'venue' (B)
+        self.df = df  # the full results table
+        self.learn_improvement = learn_improvement  # True only for Model B (adds the improvement gene)
+        self.group_col = group_col  # remember which column defines a 'course'
+        self.y = np.log(df["std_seconds"].to_numpy())  # log std time
+        self.week = df["week"].to_numpy()  # weeks into the season for every result
         # factorize turns each athlete name into an integer code (0, 1, 2, ...)
         # so numpy can group results by athlete quickly (see np.bincount below)
         self.ath_codes, self.athletes = pd.factorize(df["athlete"])
-        self.n_ath = len(self.athletes)
-        self.ath_counts = np.bincount(self.ath_codes)
+        self.n_ath = len(self.athletes)  # number of runners (529)
+        self.ath_counts = np.bincount(self.ath_codes)  # how many races each runner has
 
-        anchor_group = df.loc[df.meet_id == ANCHOR_MEET, group_col].iloc[0]
-        groups = sorted(set(df[group_col]) - {anchor_group})
-        self.groups = groups
-        self.anchor_group = anchor_group
-        gidx = {g: i for i, g in enumerate(groups)}
+        anchor_group = df.loc[df.meet_id == ANCHOR_MEET, group_col].iloc[0]  # the NESCAC course name (the anchor)
+        groups = sorted(set(df[group_col]) - {anchor_group})  # every other course, sorted: one gene each
+        self.groups = groups  # save the gene order (gene i = groups[i])
+        self.anchor_group = anchor_group  # save the anchor's name for the output table
+        gidx = {g: i for i, g in enumerate(groups)}  # course name -> gene number
         # -1 = anchor (log-factor fixed at 0)
-        self.grp_codes = df[group_col].map(lambda g: gidx.get(g, -1)).to_numpy()
-        self.n_genes = len(groups) + (1 if learn_improvement else 0)
+        self.grp_codes = df[group_col].map(lambda g: gidx.get(g, -1)).to_numpy()  # for each result: which gene its course uses (-1 = anchor)
+        self.n_genes = len(groups) + (1 if learn_improvement else 0)  # genome length: courses (+1 improvement gene in B)
 
     # Genotype -> phenotype (class connection): the genome is just a list of
     # numbers; unpack() decodes it into what the numbers MEAN (one log course
     # factor per meet/venue, plus the improvement rate for Model B).
     def unpack(self, genome):
-        g = np.asarray(genome)
-        logf = np.append(g[:len(self.groups)], 0.0)      # last slot = anchor
-        rate = g[-1] if self.learn_improvement else 0.0
-        return logf, rate
+        g = np.asarray(genome)  # the genome (a list) as a numpy array
+        logf = np.append(g[:len(self.groups)], 0.0)  # course genes + a 0 for the anchor; logf[-1] is used when grp_code = -1
+        rate = g[-1] if self.learn_improvement else 0.0  # Model B: last gene = improvement per week; A: none
+        return logf, rate  # hand back the decoded genome
 
     def residuals(self, genome):
         """log adjusted time minus that athlete's own mean."""
-        logf, rate = self.unpack(genome)
+        logf, rate = self.unpack(genome)  # decode the genome
         # adjusted = std / f, and remove fitness gained since week 0
-        adj = self.y - logf[self.grp_codes] + rate * self.week
+        adj = self.y - logf[self.grp_codes] + rate * self.week  # log time - course log-factor (+ fitness gained since week 0)
         # np.bincount with weights sums adj for each athlete code; dividing by
         # the number of races gives every athlete's own average adjusted time
-        ath_mean = np.bincount(self.ath_codes, adj) / self.ath_counts
-        return adj - ath_mean[self.ath_codes], ath_mean
+        ath_mean = np.bincount(self.ath_codes, adj) / self.ath_counts  # each runner's average adjusted log time
+        return adj - ath_mean[self.ath_codes], ath_mean  # how far each race is from that runner's own average
 
     # THE FITNESS FUNCTION (class connection: the objective the EA minimizes).
     # Root-mean-square of the residuals, reported as a percent. Lower = each
     # runner's adjusted times agree better = the course factors explain more.
     def rms_pct(self, genome):
-        r, _ = self.residuals(genome)
+        r, _ = self.residuals(genome)  # the residuals for this genome
         # correct for degrees of freedom so the number reads like a std. dev.
         # (same idea as Bessel's n-1 correction: each athlete's mean was
         # estimated from their own races, which uses up one data point each)
-        dof = len(r) - self.n_ath
-        return 100 * np.sqrt((r ** 2).sum() / dof)
+        dof = len(r) - self.n_ath  # results minus one estimated average per runner
+        return 100 * np.sqrt((r ** 2).sum() / dof)  # RMS of the residuals, as a percent = THE FITNESS
 
-    def baseline_rms(self):
-        return self.rms_pct(np.zeros(self.n_genes))
+    def baseline_rms(self):  # fitness with no course adjustment at all
+        return self.rms_pct(np.zeros(self.n_genes))  # all genes 0 = every factor is 1 (the 2.76% baseline)
 
     # Exact answer for checking the GA (two-way fixed-effects least squares)
     # Class connection: classical optimization vs. evolutionary search. This
@@ -172,15 +172,15 @@ class Problem:
     # X has one column per athlete (their personal average) and one per course
     # (its log factor); lstsq finds the column weights that best fit log time.
     def least_squares(self):
-        n = len(self.y)
-        X = np.zeros((n, self.n_ath + self.n_genes))
-        X[np.arange(n), self.ath_codes] = 1.0
-        mask = self.grp_codes >= 0
-        X[np.arange(n)[mask], self.n_ath + self.grp_codes[mask]] = 1.0
-        if self.learn_improvement:
-            X[:, -1] = -self.week
-        beta, *_ = np.linalg.lstsq(X, self.y, rcond=None)
-        return beta[self.n_ath:]
+        n = len(self.y)  # number of results (2,375)
+        X = np.zeros((n, self.n_ath + self.n_genes))  # one row per result; columns = runners + courses
+        X[np.arange(n), self.ath_codes] = 1.0  # a 1 in the column of the runner who ran it
+        mask = self.grp_codes >= 0  # results not at the anchor course
+        X[np.arange(n)[mask], self.n_ath + self.grp_codes[mask]] = 1.0  # a 1 in the column of that result's course
+        if self.learn_improvement:  # Model B only:
+            X[:, -1] = -self.week  # last column = weeks, for the improvement rate
+        beta, *_ = np.linalg.lstsq(X, self.y, rcond=None)  # solve for the best column weights exactly
+        return beta[self.n_ath:]  # keep only the course (and rate) weights = exact genes
 
 
 # ---------------------------------------------------------------------------
@@ -189,50 +189,50 @@ class Problem:
 # DEAP's creator builds new classes: weights=(-1.0,) means ONE objective that we
 # want to MINIMIZE (a positive weight would mean maximize). An Individual is a
 # plain Python list of genes with a fitness attached.
-creator.create("FitnessMin", base.Fitness, weights=(-1.0,))
-creator.create("Individual", list, fitness=creator.FitnessMin)
+creator.create("FitnessMin", base.Fitness, weights=(-1.0,))  # fitness class: one objective, MINIMIZE it (weight -1)
+creator.create("Individual", list, fitness=creator.FitnessMin)  # an individual = a list of genes with a fitness
 
 
-def run_ga(prob: Problem, seed=SEED):
-    random.seed(seed)
-    np.random.seed(seed)
-    tb = base.Toolbox()
+def run_ga(prob: Problem, seed=SEED):  # the GA for Models A and B
+    random.seed(seed)  # fixed seed -> same run every time
+    np.random.seed(seed)  # numpy's random numbers fixed too
+    tb = base.Toolbox()  # DEAP's toolbox: holds the operators by name
 
-    def make_gene(i):
-        if prob.learn_improvement and i == prob.n_genes - 1:
+    def make_gene(i):  # make the starting value for gene number i
+        if prob.learn_improvement and i == prob.n_genes - 1:  # Model B's improvement gene...
             return random.uniform(-0.01, 0.01)            # ±1%/week
-        return random.uniform(-GENE_RANGE, GENE_RANGE)
+        return random.uniform(-GENE_RANGE, GENE_RANGE)  # course genes start between -0.20 and 0.20
 
     # The Toolbox is DEAP's "menu" of operators that eaSimple will call by name.
     # Initialization: random genomes spread across the allowed range, so the
     # starting population covers many different guesses (exploration).
-    tb.register("individual", lambda: creator.Individual(
-        [make_gene(i) for i in range(prob.n_genes)]))
-    tb.register("population", tools.initRepeat, list, tb.individual)
+    tb.register("individual", lambda: creator.Individual(  # one random individual:
+        [make_gene(i) for i in range(prob.n_genes)]))  # ...a value for every gene
+    tb.register("population", tools.initRepeat, list, tb.individual)  # a population = many individuals
     # DEAP fitness values are tuples, even with a single objective, hence (x,)
-    tb.register("evaluate", lambda ind: (prob.rms_pct(ind),))
+    tb.register("evaluate", lambda ind: (prob.rms_pct(ind),))  # fitness = rms_pct (a tuple, DEAP needs that)
     # Recombination: blend crossover (BLX-alpha, Eshelman & Schaffer 1993). Each
     # child gene is drawn between the two parents' genes, extended by alpha=0.3
     # of their gap on each side, so children can land slightly outside the
     # parents too. A standard crossover for real-valued genomes.
-    tb.register("mate", tools.cxBlend, alpha=0.3)
+    tb.register("mate", tools.cxBlend, alpha=0.3)  # blend crossover between 2 parents
     # Mutation: add Gaussian noise (mean 0, sd 0.01 = about 1% on a factor).
     # indpb = 2/n_genes, so on average only ~2 genes change per mutation: small
     # local steps (exploitation), while crossover makes bigger jumps.
-    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01,
-                indpb=2.0 / prob.n_genes)
+    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01,  # Gaussian mutation, sd 0.01 (~1%)...
+                indpb=2.0 / prob.n_genes)  # ...each gene has a 2/n chance, so ~2 genes change
     # Parent selection: pick 3 at random, keep the fittest; repeat. Bigger
     # tournaments = more selection pressure (faster, but risks converging early).
-    tb.register("select", tools.selTournament, tournsize=3)
+    tb.register("select", tools.selTournament, tournsize=3)  # parent selection: best of 3 random individuals
 
-    pop = tb.population(n=POP)
+    pop = tb.population(n=POP)  # 300 random individuals = generation 0
     # Hall of Fame = archive of the single best individual ever evaluated
-    hof = tools.HallOfFame(1)
+    hof = tools.HallOfFame(1)  # archive of the best individual ever seen
     # Statistics recorded every generation -> the "fitness over generations" plot
-    stats = tools.Statistics(lambda ind: ind.fitness.values[0])
-    stats.register("min", np.min)
-    stats.register("avg", np.mean)
-    stats.register("median", np.median)
+    stats = tools.Statistics(lambda ind: ind.fitness.values[0])  # record each generation's fitness values
+    stats.register("min", np.min)  # best fitness in the population
+    stats.register("avg", np.mean)  # average fitness
+    stats.register("median", np.median)  # median fitness
 
     # eaSimple is DEAP's basic generational GA. Each generation it:
     #   1. selects len(pop) parents with tb.select (tournaments)
@@ -240,9 +240,9 @@ def run_ga(prob: Problem, seed=SEED):
     #   3. evaluates only the offspring whose genes changed
     #   4. replaces the WHOLE population with the offspring
     #   5. updates the Hall of Fame and records the statistics
-    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=NGEN,
-                                   stats=stats, halloffame=hof, verbose=False)
-    return hof[0], pd.DataFrame(log)
+    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=NGEN,  # run the GA: select -> crossover/mutate -> evaluate -> replace, 250 times
+                                   stats=stats, halloffame=hof, verbose=False)  # also fills the Hall of Fame and the log
+    return hof[0], pd.DataFrame(log)  # return the best individual and the per-generation log
 
 
 # ---------------------------------------------------------------------------
@@ -258,120 +258,120 @@ def run_ga(prob: Problem, seed=SEED):
 # able to SCORE a candidate, not to differentiate or solve the problem.
 # Scoring by "predict the next race from earlier races only" is also a kind of
 # out-of-sample validation: a race is never used to predict itself.
-class RecencyProblem:
+class RecencyProblem:  # the problem for Model C
     def __init__(self, df):
-        df = df.sort_values(["athlete", "date"]).reset_index(drop=True)
-        self.df = df
-        self.y = np.log(df["std_seconds"].to_numpy())
-        self.week = df["week"].to_numpy()
-        anchor = df.loc[df.meet_id == ANCHOR_MEET, "meet_name"].iloc[0]
-        self.groups = sorted(set(df["meet_name"]) - {anchor})
-        gidx = {g: i for i, g in enumerate(self.groups)}
-        self.grp_codes = df["meet_name"].map(lambda g: gidx.get(g, -1)).to_numpy()
+        df = df.sort_values(["athlete", "date"]).reset_index(drop=True)  # each runner's races in date order
+        self.df = df  # keep the sorted table
+        self.y = np.log(df["std_seconds"].to_numpy())  # log std times
+        self.week = df["week"].to_numpy()  # weeks into the season
+        anchor = df.loc[df.meet_id == ANCHOR_MEET, "meet_name"].iloc[0]  # NESCAC meet name (anchor)
+        self.groups = sorted(set(df["meet_name"]) - {anchor})  # every other meet: one gene each (like Model A)
+        gidx = {g: i for i, g in enumerate(self.groups)}  # meet name -> gene number
+        self.grp_codes = df["meet_name"].map(lambda g: gidx.get(g, -1)).to_numpy()  # which gene each result uses (-1 = anchor)
         self.n_genes = len(self.groups) + 1          # last gene = log2(half-life)
         # every (target race, earlier race) pair for the same runner
         # e.g. a runner with races r0, r1, r2 gives pairs (r1<-r0), (r2<-r0),
         # (r2<-r1): each race is predicted only from the races before it
-        tgt, prev = [], []
-        for idx in df.groupby("athlete").indices.values():
-            for k in range(1, len(idx)):
-                tgt += [idx[k]] * k
-                prev += list(idx[:k])
-        self.tgt, self.prev = np.array(tgt), np.array(prev)
-        self.dt = self.week[self.tgt] - self.week[self.prev]
-        self.targets, self.tinv = np.unique(self.tgt, return_inverse=True)
+        tgt, prev = [], []  # lists of (later race, earlier race) row numbers
+        for idx in df.groupby("athlete").indices.values():  # idx = one runner's row numbers, in date order
+            for k in range(1, len(idx)):  # for each of their races after the first...
+                tgt += [idx[k]] * k  # ...the later race, repeated once per earlier race
+                prev += list(idx[:k])  # ...paired with every earlier race
+        self.tgt, self.prev = np.array(tgt), np.array(prev)  # as numpy arrays
+        self.dt = self.week[self.tgt] - self.week[self.prev]  # weeks between each later race and earlier race
+        self.targets, self.tinv = np.unique(self.tgt, return_inverse=True)  # the distinct later races, and which one each pair belongs to
 
     def unpack(self, genome):
-        logf = np.append(np.asarray(genome[:-1]), 0.0)
+        logf = np.append(np.asarray(genome[:-1]), 0.0)  # meet genes + 0 for the anchor
         # The gene is log2(half-life), so the same small Gaussian mutation is a
         # sensible step whether h is 1 week or 30. np.clip keeps h in bounds
         # even if crossover/mutation push the gene outside its starting range.
         half_life = 2.0 ** np.clip(genome[-1], -2, 6)     # 0.25 to 64 weeks
-        return logf, half_life
+        return logf, half_life  # return course log-factors and half-life (weeks)
 
     def pred_error_pct(self, genome):
-        logf, h = self.unpack(genome)
-        adj = self.y - logf[self.grp_codes]
+        logf, h = self.unpack(genome)  # decode the genome
+        adj = self.y - logf[self.grp_codes]  # course-adjusted log times
         # exponential decay: a race dt weeks before the target gets weight
         # 0.5^(dt/h), i.e. 1 if same week, 0.5 if h weeks old, 0.25 if 2h, ...
-        w = 0.5 ** (self.dt / h)
+        w = 0.5 ** (self.dt / h)  # weight of each earlier race (half-life decay)
         # prediction = weighted average of the earlier adjusted times
-        pred = np.bincount(self.tinv, w * adj[self.prev]) / np.bincount(self.tinv, w)
-        return 100 * np.sqrt(np.mean((adj[self.targets] - pred) ** 2))
+        pred = np.bincount(self.tinv, w * adj[self.prev]) / np.bincount(self.tinv, w)  # weighted average of earlier races = the prediction
+        return 100 * np.sqrt(np.mean((adj[self.targets] - pred) ** 2))  # RMS % error between predictions and actual = THE FITNESS
 
 
-def run_ga_recency(prob: RecencyProblem, seed=SEED):
-    random.seed(seed)
-    np.random.seed(seed)
-    tb = base.Toolbox()
+def run_ga_recency(prob: RecencyProblem, seed=SEED):  # the GA for Model C (same as run_ga, new fitness)
+    random.seed(seed)  # fixed seed
+    np.random.seed(seed)  # fixed numpy seed
+    tb = base.Toolbox()  # new toolbox
     # Same GA as run_ga(); only the genome (one extra half-life gene, started
     # between 2^0 = 1 and 2^3 = 8 weeks) and the fitness function change.
     tb.register("individual", lambda: creator.Individual(
         [random.uniform(-GENE_RANGE, GENE_RANGE) for _ in prob.groups] + [random.uniform(0, 3)]))
-    tb.register("population", tools.initRepeat, list, tb.individual)
-    tb.register("evaluate", lambda ind: (prob.pred_error_pct(ind),))
-    tb.register("mate", tools.cxBlend, alpha=0.3)
-    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01, indpb=2.0 / prob.n_genes)
-    tb.register("select", tools.selTournament, tournsize=3)
-    pop, hof = tb.population(n=POP), tools.HallOfFame(1)
-    stats = tools.Statistics(lambda ind: ind.fitness.values[0])
-    stats.register("min", np.min)
-    stats.register("median", np.median)
-    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=300,
+    tb.register("population", tools.initRepeat, list, tb.individual)  # population of individuals
+    tb.register("evaluate", lambda ind: (prob.pred_error_pct(ind),))  # fitness = next-race prediction error
+    tb.register("mate", tools.cxBlend, alpha=0.3)  # blend crossover
+    tb.register("mutate", tools.mutGaussian, mu=0.0, sigma=0.01, indpb=2.0 / prob.n_genes)  # Gaussian mutation, ~2 genes
+    tb.register("select", tools.selTournament, tournsize=3)  # tournament of 3
+    pop, hof = tb.population(n=POP), tools.HallOfFame(1)  # 300 random individuals + Hall of Fame
+    stats = tools.Statistics(lambda ind: ind.fitness.values[0])  # record fitness each generation
+    stats.register("min", np.min)  # best fitness
+    stats.register("median", np.median)  # median fitness
+    pop, log = algorithms.eaSimple(pop, tb, cxpb=CXPB, mutpb=MUTPB, ngen=300,  # run 300 generations
                                    stats=stats, halloffame=hof, verbose=False)
-    return hof[0], pd.DataFrame(log)
+    return hof[0], pd.DataFrame(log)  # best individual + log
 
 
-def rankings_current_form(prob: RecencyProblem, best, min_races=3):
+def rankings_current_form(prob: RecencyProblem, best, min_races=3):  # Model C rankings
     """Recency-weighted average adjusted time as of NCAAs (the last week)."""
-    logf, h = prob.unpack(best)
-    df = prob.df.assign(adj=prob.y - logf[prob.grp_codes])
-    df["w"] = 0.5 ** ((df["week"].max() - df["week"]) / h)
-    df["wa"] = df["w"] * df["adj"]
-    g = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),
+    logf, h = prob.unpack(best)  # decode the best genome
+    df = prob.df.assign(adj=prob.y - logf[prob.grp_codes])  # course-adjusted log time for every result
+    df["w"] = 0.5 ** ((df["week"].max() - df["week"]) / h)  # weight by how long before the last week (NCAAs) the race was
+    df["wa"] = df["w"] * df["adj"]  # weight x adjusted time
+    g = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),  # one row per runner with their totals
                                   gender=("gender", "first"), races=("meet_id", "nunique"),
                                   w=("w", "sum"), wa=("wa", "sum"))
-    g["rating_sec"] = np.exp(g["wa"] / g["w"])
+    g["rating_sec"] = np.exp(g["wa"] / g["w"])  # weighted average, back from log to seconds
     out = []
-    for _, sub in g[g.races >= min_races].groupby("gender"):
-        sub = sub.sort_values("rating_sec").drop(columns=["w", "wa"]).copy()
-        sub["rank"] = np.arange(1, len(sub) + 1)
-        sub["rating"] = sub["rating_sec"].map(fmt_time)
+    for _, sub in g[g.races >= min_races].groupby("gender"):  # rank men and women separately (3+ races only)
+        sub = sub.sort_values("rating_sec").drop(columns=["w", "wa"]).copy()  # fastest first
+        sub["rank"] = np.arange(1, len(sub) + 1)  # 1, 2, 3, ...
+        sub["rating"] = sub["rating_sec"].map(fmt_time)  # seconds -> 'mm:ss.s'
         out.append(sub)
-    return pd.concat(out)
+    return pd.concat(out)  # men and women in one table
 
 
 # ---------------------------------------------------------------------------
 # 3. Outputs: tables + figures
 # ---------------------------------------------------------------------------
-def factor_table(prob, best, lsq):
-    logf, rate = prob.unpack(best)
-    lsq_logf = np.append(lsq[:len(prob.groups)], 0.0)
-    names = prob.groups + [prob.anchor_group]
+def factor_table(prob, best, lsq):  # table of course factors (GA vs exact)
+    logf, rate = prob.unpack(best)  # decode the best genome
+    lsq_logf = np.append(lsq[:len(prob.groups)], 0.0)  # exact genes + 0 for the anchor
+    names = prob.groups + [prob.anchor_group]  # course names in gene order, anchor last
     col = prob.group_col
-    info = prob.df.groupby(col).agg(n_results=("athlete", "size"),
+    info = prob.df.groupby(col).agg(n_results=("athlete", "size"),  # results count, date and state for each course
                                    date=("date", "min"), state=("state", "first"))
-    t = pd.DataFrame({"course": names, "factor_ga": np.exp(logf),
+    t = pd.DataFrame({"course": names, "factor_ga": np.exp(logf),  # exp() turns log-factors back into factors
                       "factor_exact": np.exp(lsq_logf)}).set_index("course")
-    t = t.join(info).sort_values("factor_ga", ascending=False)
-    t["pct_vs_nescac"] = 100 * (t["factor_ga"] - 1)
+    t = t.join(info).sort_values("factor_ga", ascending=False)  # slowest course first
+    t["pct_vs_nescac"] = 100 * (t["factor_ga"] - 1)  # e.g. 1.031 -> +3.1% vs NESCACs
     return t, rate
 
 
-def rankings(prob, best, min_races=3):
-    _, ath_mean = prob.residuals(best)
-    logf, rate = prob.unpack(best)
+def rankings(prob, best, min_races=3):  # Model A rankings (season average)
+    _, ath_mean = prob.residuals(best)  # each runner's average adjusted log time
+    logf, rate = prob.unpack(best)  # improvement rate (0 for Model A)
     df = prob.df
-    first = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),
+    first = df.groupby("athlete").agg(name=("name", "first"), team=("team", "first"),  # one row per runner
                                      gender=("gender", "first"),
                                      races=("meet_id", "nunique"))
-    first = first.loc[prob.athletes]
+    first = first.loc[prob.athletes]  # same order as the runner codes
     # rating = athlete's average adjusted time on a NESCAC-champs-equivalent course.
     # (with Model B we express it at the date of NESCACs, week 8)
-    week_nescac = df.loc[df.meet_id == ANCHOR_MEET, "week"].iloc[0]
-    first["rating_sec"] = np.exp(ath_mean - rate * week_nescac)
+    week_nescac = df.loc[df.meet_id == ANCHOR_MEET, "week"].iloc[0]  # week of NESCACs
+    first["rating_sec"] = np.exp(ath_mean - rate * week_nescac)  # rating = average adjusted time, back to seconds
     out = []
-    for g, sub in first[first.races >= min_races].groupby("gender"):
+    for g, sub in first[first.races >= min_races].groupby("gender"):  # men and women ranked separately (3+ races)
         sub = sub.sort_values("rating_sec").copy()
         sub["rank"] = np.arange(1, len(sub) + 1)
         sub["rating"] = sub["rating_sec"].map(fmt_time)
@@ -425,7 +425,7 @@ def plot_consistency(prob, best, highlight="Nate Roberts (BA)"):
     """Before vs after for a handful of runners — the intuition slide."""
     df = prob.df.copy()
     logf, rate = prob.unpack(best)
-    df["adj"] = np.exp(prob.y - logf[prob.grp_codes] + rate * prob.week)
+    df["adj"] = np.exp(prob.y - logf[prob.grp_codes] + rate * prob.week)  # adjusted times in seconds for the plot
     names = [highlight] + [a for a in ["Dylan Cote (WE)", "Audrey Maclean (MI)",
                                          "Leah White (BA)"] if a in set(df.athlete)]
     fig, axes = plt.subplots(1, len(names), figsize=(3.2 * len(names), 3.8), sharey=False)
@@ -470,38 +470,38 @@ def plot_rankings(rank, n=15):
 
 # ---------------------------------------------------------------------------
 def main():
-    df = load()
+    df = load()  # load the data (load_data.py)
     print(f"Data: {len(df)} results, {df.athlete.nunique()} athletes, "
           f"{df.meet_id.nunique()} meets\n")
 
     models = {
-        "Model A": Problem(df, "meet_name", learn_improvement=False),
-        "Model B": Problem(df, "venue", learn_improvement=True),
+        "Model A": Problem(df, "meet_name", learn_improvement=False),  # Model A: one gene per meet
+        "Model B": Problem(df, "venue", learn_improvement=True),  # Model B: one gene per venue + improvement
     }
     logs, baselines, exact, summary, best_by = {}, {}, {}, {}, {}
-    for label, prob in models.items():
-        best, log = run_ga(prob)
-        lsq = prob.least_squares()
+    for label, prob in models.items():  # run Models A and B
+        best, log = run_ga(prob)  # run the GA
+        lsq = prob.least_squares()  # the exact answer
         logs[label], best_by[label] = log, best
-        baselines[label] = prob.baseline_rms()
-        exact[label] = prob.rms_pct(lsq)
-        summary[label] = dict(genes=prob.n_genes,
+        baselines[label] = prob.baseline_rms()  # fitness with no adjustment
+        exact[label] = prob.rms_pct(lsq)  # fitness of the exact answer
+        summary[label] = dict(genes=prob.n_genes,  # numbers saved to summary.json
                               rms_no_adjust_pct=round(baselines[label], 3),
                               rms_ga_pct=round(prob.rms_pct(best), 3),
                               rms_exact_pct=round(exact[label], 3),
                               max_factor_gap_ga_vs_exact=round(float(np.max(np.abs(
                                   np.exp(np.asarray(best[:len(prob.groups)])) -
                                   np.exp(lsq[:len(prob.groups)])))), 4))
-        table, rate = factor_table(prob, best, lsq)
+        table, rate = factor_table(prob, best, lsq)  # GA factors next to exact factors
         if prob.learn_improvement:
             summary[label]["improvement_pct_per_week_ga"] = round(100 * rate, 3)
             summary[label]["improvement_pct_per_week_exact"] = round(100 * lsq[-1], 3)
-        table.to_csv(RES / f"course_factors_{label[-1]}.csv", float_format="%.4f")
-        log.to_csv(RES / f"ga_log_{label[-1]}.csv", index=False)
+        table.to_csv(RES / f"course_factors_{label[-1]}.csv", float_format="%.4f")  # save course factors
+        log.to_csv(RES / f"ga_log_{label[-1]}.csv", index=False)  # save the per-generation fitness log
         print(f"== {label} ==")
         print(json.dumps(summary[label], indent=2))
 
-    plot_fitness(logs, baselines, exact)
+    plot_fitness(logs, baselines, exact)  # figure: fitness over generations
     tA, _ = factor_table(models["Model A"], best_by["Model A"],
                          models["Model A"].least_squares())
     plot_factors(tA, "course_factors_A.png",
@@ -510,19 +510,19 @@ def main():
                          models["Model B"].least_squares())
     plot_factors(tB, "course_factors_B.png",
                  "Evolved difficulty per venue, with season improvement (Model B)")
-    plot_consistency(models["Model A"], best_by["Model A"])
+    plot_consistency(models["Model A"], best_by["Model A"])  # figure: before vs after for a few runners
 
-    rank = rankings(models["Model A"], best_by["Model A"])
+    rank = rankings(models["Model A"], best_by["Model A"])  # season-average rankings
     rank.to_csv(RES / "rankings_modelA.csv", float_format="%.1f")
-    plot_rankings(rank)
+    plot_rankings(rank)  # figure: top 15
     # Model C: current form (evolved recency half-life)
-    probC = RecencyProblem(df)
-    bestC, logC = run_ga_recency(probC)
-    _, h = probC.unpack(bestC)
+    probC = RecencyProblem(df)  # Model C problem
+    bestC, logC = run_ga_recency(probC)  # run the Model C GA
+    _, h = probC.unpack(bestC)  # the evolved half-life
     # Baseline for comparison: Model A's factors with h = 2^6 = 64 weeks, i.e.
     # every race counts about equally (a plain season average)
     season_avg = list(best_by["Model A"][:len(probC.groups)]) + [6.0]
-    summary["Model C"] = dict(genes=probC.n_genes, half_life_weeks=round(float(h), 2),
+    summary["Model C"] = dict(genes=probC.n_genes, half_life_weeks=round(float(h), 2),  # Model C numbers
                               next_race_error_pct=round(probC.pred_error_pct(bestC), 3),
                               next_race_error_modelA_64wk_pct=round(
                                   probC.pred_error_pct(season_avg), 3))
@@ -531,7 +531,7 @@ def main():
                                                float_format="%.1f")
     print("== Model C ==")
     print(json.dumps(summary["Model C"], indent=2))
-    (RES / "summary.json").write_text(json.dumps(summary, indent=2))
+    (RES / "summary.json").write_text(json.dumps(summary, indent=2))  # save all the numbers
 
     print("\nTop 10 men / women (Model A):")
     for g in "MF":
