@@ -1,6 +1,6 @@
 # Max Hoffman DCS 340 Project 3: Evolving Cross-Country Course Difficulty Ranking System (Inspired by LACCTiC)
 
-**Live site:** https://mhoffman05.github.io/xc-course-difficulty-ea/ · **Portfolio:** https://mhoffman05.github.io/
+**Live site link:** https://mhoffman05.github.io/xc-course-difficulty-ea/ · **Portfolio link:** https://mhoffman05.github.io/
 
 I picked this project because I'm a runner at Bates, and an alum from my high school who also ran at Williams created a website called LACCTiC, which stands for Logarithmically Adjusted Cross Country Time Comparisons. I was wondering how a numerical optimization method might compare with an evolutionary algorithm for calculating cross-country ratings, and I wanted to try it out. 
 
@@ -8,41 +8,42 @@ Main question of project:
 
 Cross-country times aren't easily comparable because courses differ in hills, surface, and weather on the day. They might even be shorter or longer than the regulation 8k for Division III- a 25:00 8k at one meet isn't the same as a 25:00 at another.
 
-** My test will be: can a genetic algorithm develop a difficulty factor for every course using each course's difficulty factor as a gene so runners from different meets can be ranked on a course-neutral scale across a season? Then I'll use the NESCAC champ race as a baseline. **
+** My test will be: can a genetic algorithm develop a difficulty factor for every course using each course's difficulty factor as a genome so runners from different meets can be ranked against one another and across a season? Then I'll use the NESCAC champ race as a baseline because it had the most runners in the sample go head-to-head. **
 
 ## The data
 
-* Source: [TFRRS](https://www.tfrrs.org/), the 2026 fall season, scraped on Nov 30, 2026.
-* Runners from the 11 NESCAC teams plus MIT and WPI who raced at least twice: **529 runners, 2,375 results, 60 races, 28 meets** (mostly New England, plus Lehigh, Hamilton/Geneseo/RPI in New York, and Carleton for Running of the Cows and NCAAs).
-* Left out: the Bates Regional Preview (Sept 5) because Bates ran it as a tempo workout, not a race, so it would make that course look about 7% slower than it is (see `EXCLUDE_MEETS` in `src/load_data.py`).
+* Source: [TFRRS](https://www.tfrrs.org/), 2026 fall season, scraped on Nov 30, 2026.
+* 
+* Runners from the 11 NESCAC teams plus MIT and WPI. Sample is 529 runners, 2,375 results, 60 races, 28 meets (mostly New England, plus Lehigh, Hamilton/Geneseo/RPI in New York, and Carleton for Running of the Cows and NCAAs).
+* Left out: the Bates Regional Preview (Sept 5) because Bates ran it as a tempo workout and not a race, so it would make that course look about 7% slower than it is (see `EXCLUDE_MEETS` in `src/load_data.py`).
 
 ## How it works (walkthrough)
 
 ### Step 1: put every race on the same distance
 
-D3 men race 8k, and women race 6k, but early-season meets can occasionally be 4k, 5k, or 6k. I used Riegel's time–distance formula to convert every time to the standard distance:
+D3 men race 8k, and women race 6k, but early-season meets can occasionally be 4k, 5k, or 6k. I used Riegel's time–distance formula with the 1.06 exponent because we aren't in the elite category of runners who use 1.08:
 
 ```
 T_standard = T_actual × (D_standard / D_actual) ^ 1.06
 ```
 
-Example: a 15:00 5k becomes 15:00 × (8000/5000)^1.06 ≈ 24:41 for 8k. The 1.06 exponent is Riegel's "fatigue factor": you slow down a little as races get longer.
+Example: a 15:00 5k becomes 15:00 × (8000/5000)^1.06 ≈ 24:41 for 8k. The 1.06 exponent is Riegel's "fatigue factor": you slow down as races get longer.
 
 ### Step 2: give every course a difficulty factor
 
-Each course gets a factor *f*. A factor of 1.03 means the course runs 3% slow. To adjust a time, divide by the factor:
+Each course also gets a factor *f*, like Riegel. A factor of 1.03 means the course runs 3% slow. To adjust a time, divide by the factor:
 
 ```
 adjusted time = standardized time / f
 ```
 
-If the factors are right, a runner's adjusted times should be about the same from meet to meet. That's the idea the whole project is built on.
+If the factors are right, a runner's adjusted times should be approximately the same from meet to meet (although we will account for fitness increase across a season in a later model). That's the idea the whole project is built on.
 
-### Step 3: let a genetic algorithm search for the factors
+### Step 3: let a GA search for the factors
 
 | EC concept | In this project |
 |---|---|
-| Representation | Real-valued. One gene per course: log(*f*). 27 genes in Model A. |
+| Representation | Real-valued. One gene per course stores as log(*f*). and 27 genes in Model A- will be 28 genes with half life gene for model C. |
 | Population | 300 individuals. Each one is a complete guess at every course's factor. |
 | Fitness (minimize) | Apply the guess to every race, then measure how much each runner's adjusted times vary around that runner's own average (RMS %). |
 | Parent selection | Tournament selection, size 3 |
@@ -85,7 +86,7 @@ This system works like the GAs we've worked with this semester, but here each ge
 
 ![Fitness over generations](figures/fitness_over_generations.png)
 
-**How to read it:** generations go across, fitness (how inconsistent runners' times are) goes up. The gray line is no course adjustment. Solid lines are the best individual each generation, dashed lines the population median. The population converges in about 40 generations. Dotted lines mark the exact best answer.
+**How to read it:** Generations go across; fitness (how inconsistent runners' times are) goes up. The gray line is no course adjustment. Solid lines are the best individual each generation; dashed lines are the population median. The population converges in about 40 generations. Dotted lines mark the exact best answer.
 
 ![Same runner, different courses](figures/before_after_runners.png)
 
@@ -107,13 +108,13 @@ That was my professor's question on my proposal, and the answer is yes. With the
 log(time) = runner ability + course difficulty + error
 ```
 
-That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), so I use it to check that my GA works. In Model A the GA matches it to within 0.0023. The GA becomes the better tool once the fitness has no exact formula. Model C is an example: the half-life sits inside the weights, so least squares can't solve it and the GA has to search.
+That has an exact least-squares solution (`least_squares()` in `src/xc_ea.py`), so I use it to check that my GA works. In Model A, the GA matches it to within 0.0023. The GA becomes the better tool once the fitness has no exact formula. Model C is an example: the half-life sits inside the weights, so least squares can't solve it, and the GA has to search.
 
-This connects to the classical optimization module from project 1 because, in models A/B, it makes more sense to use least squares regression since we can calculate the optimal solution. I wanted to see if an EA can arrive at the same solution without solving for it. Model C shows that evolutionary computing can be useful when we have additional parameters and the problem becomes too complicated for a closed-form solution.
+This connects to the classical optimization module from project 1 because, in models A/B, least squares regression makes more sense since we can calculate the optimal solution. I wanted to see if an EA can arrive at the same solution without solving for it. Model C shows that evolutionary computing can be useful when we have additional parameters and the problem becomes too complicated for a closed-form solution.
 
 ## What surprised me
 
-I was surprised by the upsets from these rankings to actual NCAA finishes. Several people seemed to have races that fit their level but still ran significantly above/below their ranking within the region. This raises the question of random day-to-day variation in runners between races. Does this sort of system of equilibrating courses even work?
+I was surprised by the discrepancies between these rankings and actual NCAA finishes. Several people seemed to have races that fit their level but still ran significantly above/below their ranking within the region. This raises the question of random day-to-day variation in runners between races. Does this sort of system of equilibrating courses even work?
 
 ## Challenges
 
@@ -216,7 +217,7 @@ python src/scrape_tfrrs.py  # optional: re-scrape TFRRS (be polite)
 
 To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load_data.py`.
 
-## Resources I used
+## Resources I used (found on own)
 
 * Riegel, P. S. (1981). Athletic records and human endurance. *American Scientist*, 69(3), 285–290. [JSTOR](https://www.jstor.org/stable/27850427)
 * Fortin, F.-A., De Rainville, F.-M., Gardner, M.-A., Parizeau, M., & Gagné, C. (2012). DEAP: Evolutionary algorithms made easy. *Journal of Machine Learning Research*, 13, 2171–2175. [DEAP docs](https://deap.readthedocs.io)
@@ -228,26 +229,26 @@ To leave out another meet, add its TFRRS meet ID to `EXCLUDE_MEETS` in `src/load
 
 *Links I'm using to study the code. Checked that they open on Dec 9, 2026.*
 
-**DataCamp**
+DataCamp on GA/Optimization/NumPY/Pandas/matplot:
 * [Genetic Algorithm: Complete Guide With Python Implementation](https://www.datacamp.com/tutorial/genetic-algorithm-python): selection, crossover and mutation in Python
 * [Introduction to Optimization in Python](https://www.datacamp.com/courses/introduction-to-optimization-in-python): classical optimization, to compare with the GA
 * [Introduction to NumPy](https://www.datacamp.com/courses/introduction-to-numpy): the arrays the fitness function uses
 * [Data Manipulation with pandas](https://www.datacamp.com/courses/data-manipulation-with-pandas): `load_data.py` (merge, groupby, filtering)
 * [Introduction to Data Visualization with Matplotlib](https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib): the figures
 
-**DEAP documentation**
+DEAP:
 * [Overview](https://deap.readthedocs.io/en/master/overview.html): how a DEAP program fits together
 * [Creating Types](https://deap.readthedocs.io/en/master/tutorials/basic/part1.html): `creator`, `FitnessMin`, `Individual`
 * [Operators and Algorithms](https://deap.readthedocs.io/en/master/tutorials/basic/part2.html): `Toolbox`, `register`
 * [`eaSimple`](https://deap.readthedocs.io/en/master/api/algo.html#deap.algorithms.eaSimple): the main loop
 * [`selTournament`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.selTournament), [`cxBlend`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.cxBlend), [`mutGaussian`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.mutGaussian), [`HallOfFame`](https://deap.readthedocs.io/en/master/api/tools.html#deap.tools.HallOfFame)
 
-**NumPy / pandas**
+NumPy / pandas libraries:
 * [`numpy.linalg.lstsq`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html): the exact least-squares check
 * [`numpy.bincount`](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html): per-runner averages in the fitness
 * [`pandas.factorize`](https://pandas.pydata.org/docs/reference/api/pandas.factorize.html): runner names to numbers
 
-**Concepts**
+Concepts:
 * [Fixed effects model](https://en.wikipedia.org/wiki/Fixed_effects_model): the "runner ability + course difficulty" model behind the least-squares check
 * [Identifiability](https://en.wikipedia.org/wiki/Identifiability): why one course has to be fixed at 1 and why Model B shares venues
 * [Exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing): the idea behind Model C's half-life weights
