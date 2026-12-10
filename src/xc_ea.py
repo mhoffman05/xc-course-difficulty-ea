@@ -82,7 +82,7 @@ ANCHOR_MEET = "28639"            # NESCAC Championship @ Middlebury
 # A GA is stochastic: different random seeds give (slightly) different runs.
 # Fixing the seed makes every run reproducible, so the figures on the website
 # match the code exactly.
-SEED = 340
+SEED = 340 # !! lines 85-95 are the GA settings
 # Hyperparameters (class connection: these are the "knobs" of an EA).
 #   POP   = population size: more individuals = more exploration, slower runs
 #   NGEN  = number of generations (the termination condition)
@@ -109,7 +109,7 @@ plt.rcParams.update({
 # are log(f), so a gene of 0 means f = 1 (same as NESCACs) and +0.03 means about
 # 3% slower. Working in logs also makes "1% slower" mean the same thing for a
 # 24-minute runner and a 30-minute runner.
-class Problem:  # the problem for Models A and B (data + fitness)
+class Problem:  # the problem for Models A and B (data + fitness) -- !! this turns the data into arrays and defines the fitness
     def __init__(self, df: pd.DataFrame, group_col: str, learn_improvement: bool):  # group_col: 'meet_name' (A) or 'venue' (B)
         self.df = df  # the full results table
         self.learn_improvement = learn_improvement  # True only for Model B (adds the improvement gene)
